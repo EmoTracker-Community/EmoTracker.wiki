@@ -29,7 +29,7 @@ The simplest building block of a rule is a **code**. A code is a string that res
 | Resolves to | Looks like |
 |---|---|
 | An item code | `bow`, `lamp`, `moonpearl` |
-| An item code with a required count | `bottle:2`, `swordlevel:3`, `bigkey0` |
+| An item code with a required count | `bottle:2`, `swordlevel:3`, `gt_key:5` |
 | A location reference | `Eastern Palace` (true if the location is at least Unlockable) |
 | A section reference | `Eastern Palace/Dungeon` (true if that section is at least Unlockable) |
 
