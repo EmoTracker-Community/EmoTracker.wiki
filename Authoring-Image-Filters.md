@@ -137,17 +137,26 @@ When an item needs an inactive/empty image and no `disabled_img` is supplied, th
 
 1. If the item's `disabled_img_mods` field was set, it uses that filter spec.
 2. Otherwise it falls back to the item's `disabled_image_filter` (base field).
-3. Otherwise it falls back to the **tracker default**: `"grayscale, dim"`.
+3. Otherwise it falls back to the **pack-level default**, which is configured in your pack's `settings.json` (see below).
+4. Otherwise it falls back to the **tracker default**: `"grayscale, dim"`.
 
 So out of the box, every pack's inactive items are greyscaled and dimmed without you having to do anything.
 
-If you want a different house style across your whole pack, set [`Tracker.DisabledImageFilterSpec`](https://github.com/EmoTracker-Community/EmoTracker/blob/avalonia/EmoTracker.Data/Tracker.cs) from Lua in your `scripts/init.lua`:
+### Setting a pack-wide default
 
-```lua
-Tracker.DisabledImageFilterSpec = "saturation|0.2|BT709, brightness|0.6"
+To customise the default disabled filter for your entire pack, add a `disabled_image_filter` property to a `settings.json` file at the **root of your pack**. EmoTracker reads this file as part of `Tracker.LoadPackageSettings()` when the pack is loaded.
+
+```json
+{
+  "disabled_image_filter": "saturation|0.2|BT709, brightness|0.6"
+}
 ```
 
-After that, any item that relies on the default disabled filter picks up your custom spec.
+After that, every item that doesn't override the filter at the item or field level inherits your custom spec.
+
+> **Don't set this from Lua.** `Tracker.DisabledImageFilterSpec` is the underlying property and is settable, but the supported authoring path is `settings.json` — that's the file the package loader reads, the value is reset to the tracker default whenever the pack is reloaded, and Lua-set values won't survive a reload cleanly.
+
+> Older packs may use `tracker_layout.json` for the same setting; that path is still loaded as a legacy fallback when `settings.json` is missing, but new packs should use `settings.json`.
 
 ## Chaining in practice
 
