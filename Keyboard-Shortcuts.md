@@ -4,8 +4,6 @@ This page lists all keyboard shortcuts built into EmoTracker.
 
 > **Note on the Cmd / Ctrl modifier:** Where this page lists `Ctrl/Cmd`, EmoTracker accepts **either** `Ctrl` or `Cmd` (Meta) as the modifier. On Windows and Linux this is `Ctrl`; on macOS you can use `Cmd`. Both work on every platform.
 
-## Main window
-
 These shortcuts work whenever the main EmoTracker window has keyboard focus.
 
 ### File
