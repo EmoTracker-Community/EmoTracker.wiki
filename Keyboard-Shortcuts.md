@@ -38,14 +38,6 @@ These shortcuts work whenever the main EmoTracker window has keyboard focus.
 |---|---|
 | `F1` | Open the documentation page for the active pack (only available if the pack provides one) |
 
-## Broadcast View window
-
-When the Broadcast View window has focus:
-
-| Shortcut | Action |
-|---|---|
-| `F5` | Refresh / reload the broadcast view |
-
 ## Markdown notes
 
 When editing a Markdown text note:
