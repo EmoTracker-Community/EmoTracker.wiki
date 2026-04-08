@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 ### Users
+- [Installing and Loading Packages](Installing-And-Loading-Packages)
 - [Item Types and Mouse Controls](Item-Types)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [Map Location Colors](Map-Location-Colors)
