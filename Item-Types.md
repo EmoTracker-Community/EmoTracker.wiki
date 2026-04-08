@@ -11,7 +11,7 @@ Almost everything in the items grid follows two rules:
 - **Left click → progress / increase / activate.** Add a level, increment a counter, or turn an item on.
 - **Right click → undo / decrease / deactivate.** Remove a level, decrement a counter, or turn an item off.
 
-A few item types swap or override that — those are called out below. Some packs also expose a "swap actions" option per-item that flips the two buttons.
+A few item types swap or override that — those are called out below.
 
 > Items are defined by the pack you have loaded, so the exact set on screen depends on the pack. The pack also chooses each item's **type**, its starting state, and (for things like consumables) its min/max values.
 
@@ -59,12 +59,12 @@ A counter — an icon paired with a number. Used for things you collect multiple
 | Left click | **Increment** the count by one (up to the max) |
 | Right click | **Decrement** the count by one (down to the min) |
 
-If the pack sets the item's "swap actions" option, left and right are swapped — left clicking decrements and right clicking increments. The pack chooses the increment size, so a single click might add 1, 5, or any other amount.
+The pack chooses the increment size, so a single click might add 1, 5, or any other amount.
 
 **Examples in the official ALttPR pack:**
 - **Heart Piece** — counts up to 24, the total number of pieces in the seed
+- **Heart Container** — counts up to 11
 - **Palace of Darkness Small Key** — most dungeon small keys are Consumables; PoD has a max of 6
-- **GT Required Crystals** / **Ganon Required Crystals** — both use **swap actions**, so they start at 7 and you left-click to count *down* as you confirm crystals are required for entry / kill
 
 ### Progressive Toggle
 
@@ -74,8 +74,6 @@ A hybrid of **Progressive** and **Toggle**: it has multiple stages *and* an on/o
 |---|---|
 | Left click | Toggle the active state on/off |
 | Right click | Advance to the next stage |
-
-If the pack sets the item's "swap actions" option, left and right are swapped.
 
 **Examples in the official ALttPR pack:**
 - **Bow** — left-click to mark whether you have arrows; right-click to advance from "Bow + Arrows" to "Bow + Silver Arrows"
@@ -127,8 +125,6 @@ These are typically defined per-location rather than as standalone items, so the
 | **Composite Toggle** | Toggle item A | Toggle item B |
 | **Badged Toggle** | Same as base item | Toggle badge |
 | **Section Chests Proxy** | Decrement chest count | Increment chest count |
-
-> The "swap actions" option (when a pack sets it on a Consumable or Progressive Toggle) reverses left and right for that item only.
 
 ## A Note On Pack Specific Behavior
 
