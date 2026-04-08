@@ -2,6 +2,7 @@
 
 ### Users
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Map Location Colors](Map-Location-Colors)
 - [Saving and Loading](Saving-and-Loading)
 
 ### Developers
