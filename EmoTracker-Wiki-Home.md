@@ -1,4 +1,4 @@
-# EmoTracker Wiki
+# Welcome to the EmoTracker Wiki
 
 **EmoTracker** is an item, location, and progress tracker for randomized games (such as A Link to the Past Randomizer). It provides a customizable overlay of items, maps, and hints that updates as you play, and supports a wide variety of community-built game packs.
 
