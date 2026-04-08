@@ -139,12 +139,14 @@ These cascade from the pack defaults → location → section, so you only need 
 
 ## Cross-referencing locations and sections from logic
 
-Anywhere a code is accepted (item codes, access rules, etc.), you can reference a location or section by name using the **slash syntax**:
+Anywhere a code is accepted (item codes, access rules, etc.), you can reference a location or section by name using the **`@` prefix**:
 
-- `Eastern Palace` — references the *location*. Resolves to `1` (truthy) if the location's overall accessibility is at least `Unlockable`.
-- `Eastern Palace/Dungeon` — references the *section*. Resolves to `1` if that section's accessibility is at least `Unlockable`.
+- `@Eastern Palace` — references the *location*. Resolves to `1` (truthy) if the location's overall accessibility is at least `Unlockable`.
+- `@Eastern Palace/Dungeon` — references the *section*. Resolves to `1` if that section's accessibility is at least `Unlockable`.
 
-Names are matched case-insensitively. This is how a section can require "another section is reachable" rather than directly listing the items needed.
+The `@` is mandatory — without it the runtime treats the string as an item code. Names are matched case-insensitively. This is how a section can require "another section is reachable" rather than directly listing the items needed.
+
+Lua-implemented custom rules use a `$` prefix instead. See [Authoring Locations — Accessibility Logic → Custom logic in Lua](Authoring-Locations-Accessibility-Logic#custom-logic-in-lua--the--prefix).
 
 ## Putting it together — a small example
 

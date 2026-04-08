@@ -24,14 +24,16 @@ Reads as: *(moonpearl AND flippers)* **OR** *(moonpearl AND mirror AND a glove)*
 
 ## Code references
 
-The simplest building block of a rule is a **code**. A code is a string that resolves to a numeric count via the runtime's code-providers (items, locations, scripts):
+The simplest building block of a rule is a **code**. A code is a string that resolves to a numeric count via one of the runtime's three code providers — items, locations, or scripts. The provider is selected by an optional **prefix character** on the code:
 
-| Resolves to | Looks like |
-|---|---|
-| An item code | `bow`, `lamp`, `moonpearl` |
-| An item code with a required count | `bottle:2`, `swordlevel:3`, `gt_key:5` |
-| A location reference | `Eastern Palace` (true if the location is at least Unlockable) |
-| A section reference | `Eastern Palace/Dungeon` (true if that section is at least Unlockable) |
+| Prefix | Provider | Looks like |
+|---|---|---|
+| *(none)* | The **item database** — looks up an item code | `bow`, `lamp`, `moonpearl` |
+| *(none)* | An item code with a required count | `bottle:2`, `swordlevel:3`, `gt_key:5` |
+| `@` | The **location database** — looks up a location or section by name | `@Eastern Palace`, `@Eastern Palace/Dungeon` |
+| `$` | The **script manager** — calls a Lua function declared in your pack scripts | `$can_reach_dam`, `$has_n_keys|2` |
+
+The prefix dispatch is implemented in `Tracker.GetFilteredCodeAndProvider`, which strips the prefix character and routes to `ItemDatabase`, `LocationDatabase`, or `ScriptManager` accordingly. Codes without a prefix always go to the item database.
 
 Code matching is **case-insensitive**, and whitespace around commas / inside the rule string is ignored.
 
@@ -63,16 +65,6 @@ A code wrapped in **square brackets** is **sequence-breakable**: if the player d
 
 If the player has both `lamp` and `pegasusboots`, the rule resolves at `Normal`. If they only have `lamp`, it resolves at `SequenceBreak`. If they don't have `lamp`, it fails entirely (`None`).
 
-### Glitch — `[[code]]`
-
-A code wrapped in **double square brackets** is glitch-required: same as sequence break but downgrades to the `Glitch` accessibility level instead. The glitch level is currently compiled out in builds without `ENABLE_GLITCH`, in which case it behaves identically to sequence break — but using `[[ ]]` for glitch-only requirements is still the right semantic choice.
-
-```jsonc
-"access_rules": [
-  "moonpearl, [[fakeflippers]]"
-]
-```
-
 ### Inspect — `{rule}`
 
 Wrap an **entire rule string** in curly braces to mark it as **inspectable only**. If the rule passes, the section's accessibility is capped at `Inspect` (blue) instead of `Normal` — meaning the player can *see* what's there (via a hint, a peek, etc.) but can't actually reach it yet.
@@ -90,14 +82,14 @@ The `Inspect` modifier is dropped from the calculation when the section has a ca
 
 ## Cross-referencing locations and sections
 
-A code can also point at another **location** or **section** elsewhere in the pack:
+Use the `@` prefix to reference another **location** or **section** from a rule:
 
 | Syntax | Resolves to |
 |---|---|
-| `Eastern Palace` | `1` if the location's overall base accessibility is `>= Unlockable` |
-| `Eastern Palace/Dungeon` | `1` if that section's accessibility is `>= Unlockable` |
+| `@Eastern Palace` | `1` if the location's overall base accessibility is `>= Unlockable` |
+| `@Eastern Palace/Dungeon` | `1` if that section's accessibility is `>= Unlockable` |
 
-Names are matched case-insensitively. The slash separator is the only punctuation that matters; everything else is treated as part of the name.
+The `@` is mandatory — without it, the runtime treats the string as an item code and looks it up in the item database. Names are matched case-insensitively. The slash separator is the only punctuation that matters inside the name; everything else is treated as part of it.
 
 This is how you express "this section is reachable iff that other section is" without copy-pasting all of the other section's logic. Common uses:
 
@@ -106,9 +98,71 @@ This is how you express "this section is reachable iff that other section is" wi
 
 > Cross-references are evaluated lazily — the runtime walks the dependency graph at refresh time and the cache is invalidated when any item changes. You don't have to think about evaluation order yourself, but circular references are your responsibility to avoid.
 
+## Custom logic in Lua — the `$` prefix
+
+For checks that can't be expressed in plain item codes — multi-step routing, runtime settings, conditional dungeon entrances — you can write the logic as a **Lua function** and reference it from the rule with a `$` prefix.
+
+When the runtime sees a code beginning with `$`, it strips the prefix and asks the script manager to look up a global Lua function with the remaining name. The function is called and its return value drives the result:
+
+```lua
+-- scripts/logic.lua
+function can_reach_dam()
+    if has("flippers") then
+        return 1, AccessibilityLevel.Normal
+    end
+    if has("moonpearl") then
+        return 1, AccessibilityLevel.SequenceBreak
+    end
+    return 0
+end
+```
+
+```jsonc
+"access_rules": [
+  "$can_reach_dam"
+]
+```
+
+### Calling Lua functions with arguments
+
+A `$` token can carry arguments, separated by `|`:
+
+```jsonc
+"access_rules": [
+  "$has_n_keys|2"
+]
+```
+
+The runtime splits the token on `|`, looks up the function from the first piece (`has_n_keys`), and passes the remaining pieces as **string arguments** to the function:
+
+```lua
+function has_n_keys(n)
+    local count = tonumber(n) or 0
+    -- ... your logic ...
+    return count
+end
+```
+
+### Return contract
+
+The Lua function must return a numeric **count** as its first return value. Optionally, it can also return an `AccessibilityLevel` as its second return value to control the level the rule sees:
+
+| Return | Effect |
+|---|---|
+| `0` | Code resolves as missing — rule fails (or downgrades, if the call site uses a `[$func]` modifier). |
+| `>= 1` | Code resolves as present — rule continues at the level given by the second return value, or `Normal` by default. |
+| `count, AccessibilityLevel.SequenceBreak` | Code is satisfied but caps the rule at `SequenceBreak`. |
+| `count, AccessibilityLevel.Inspect` | Code is satisfied but caps the rule at `Inspect`. |
+
+If the function returns `nil`, the runtime logs an error to the script console — Lua functions used as logical expressions **must** return a count.
+
+### Caching
+
+Results of Lua-backed codes are cached and the cache is cleared whenever the runtime refreshes accessibility (item state change, location update, etc.). You don't need to memoize inside your Lua function for performance, but your function should be **pure** — repeated calls during the same refresh cycle should return the same answer for the same arguments.
+
 ## Accessibility levels — what each color means
 
-Rules don't return a yes/no — they return one of eight **accessibility levels**, defined in `EmoTracker.Data.Locations.AccessibilityLevel`:
+Rules don't return a yes/no — they return an **accessibility level**. The levels you'll actually see produced by rule evaluation are:
 
 | Level | UI color | When you'd see it |
 |---|---|---|
@@ -116,7 +170,6 @@ Rules don't return a yes/no — they return one of eight **accessibility levels*
 | `Partial` | Orange | Some sections of a location are accessible but others are not. (Computed at the location level, not the rule level.) |
 | `Unlockable` | Purple | Reachable, but the runtime treats this as "needs more keys" — typically only used internally for gated sections. |
 | `Inspect` | Blue | Visible/peekable but not reachable. Result of an `{inspect}` rule. |
-| `Glitch` | Purple-ish | Reachable only with a glitch. Result of a `[[glitch]]` rule (only when builds enable the glitch level). |
 | `SequenceBreak` | Yellow | Reachable via sequence break / out-of-logic trick. Result of a `[seq-break]` rule. |
 | `Normal` | Green | Fully accessible right now. |
 | `Cleared` | Grey | Section is empty / fully checked. |
