@@ -1,6 +1,6 @@
 # Authoring Locations — Accessibility Logic
 
-This page documents the **rule string syntax** that EmoTracker packs use to express access and visibility requirements on locations and sections — the contents of `access_rules`, `visibility_rules`, `gate_access_rules`, and `gate_bypass_rules` arrays.
+This page documents the **rule string syntax** that EmoTracker packs use to express access and visibility requirements on locations and sections — the contents of `access_rules` and `visibility_rules` arrays.
 
 > See [Authoring Locations](Authoring-Locations) for the location and section structure these rules attach to. Visibility rules use the same syntax but are documented separately on [Authoring Locations — Visibility](Authoring-Locations-Visibility).
 
@@ -168,7 +168,7 @@ Rules don't return a yes/no — they return an **accessibility level**. The leve
 |---|---|---|
 | `None` | Red | Inaccessible. At least one required code is missing and no modifier covers it. |
 | `Partial` | Orange | Some sections of a location are accessible but others are not. (Computed at the location level, not the rule level.) |
-| `Unlockable` | Purple | Reachable, but the runtime treats this as "needs more keys" — typically only used internally for gated sections. |
+| `Unlockable` | Purple | An internal level the runtime uses for partially-resolved states. Rules don't typically produce it directly. |
 | `Inspect` | Blue | Visible/peekable but not reachable. Result of an `{inspect}` rule. |
 | `SequenceBreak` | Yellow | Reachable via sequence break / out-of-logic trick. Result of a `[seq-break]` rule. |
 | `Normal` | Green | Fully accessible right now. |
@@ -197,40 +197,6 @@ What this says:
 
 The location's effective level is the **best** of these three: Green > Yellow > Blue > Red.
 
-## Gates
-
-A **gate** is a special section requirement that depends on a [Consumable](Authoring-Items-Consumable) item — usually small keys. Instead of "do you have this item?" the gate asks "do you have *enough* of this item, given how many other gated sections in this dungeon also need to consume it?"
-
-This is what makes the runtime's "1 key required, 2 still needed" logic possible: the runtime aggregates how many of the gate item every reachable gated section needs across the location and reports `Unlockable` (purple) when more keys exist somewhere on the way to this section than the player currently has.
-
-### Gate-related fields on a section
-
-| Field | Type | Description |
-|---|---|---|
-| `gate_item` | string | A code identifying the consumable that gates this section. Resolved at load time, must reference an item that's already loaded. |
-| `gate_access_rules` | array of string | Rules evaluated **without** counting the cost of consuming the gate item. Used to determine "could you even reach the gate from where you stand?" |
-| `gate_bypass_rules` | array of string | Rules that, if satisfied, let the player skip the gate entirely (e.g. an item that opens locked doors directly). |
-| `show_gate_item` | boolean | Whether the gate item icon is rendered next to the section in the UI. Defaults to true. |
-
-### How the runtime resolves a gated section
-
-`Section.RefreshAccessibility()` does the work, but the high level is:
-
-1. Compute the section's normal `access_rules` accessibility — this is the **base** answer.
-2. If the section is at `Inspect` or above and the player **doesn't yet** have the `gate_item`'s code:
-   - Walk the dependency graph to total up how many of the gate item every reachable section in this dungeon's chain needs (`ComputeGateDependencies`).
-   - Compute the **bypass** path's level if the player meets `gate_bypass_rules`.
-   - Compute the **gated** path's level if the player has enough of the gate item to actually consume one here.
-   - Combine the two — bypass + gate — into the final accessibility.
-3. Sections that are reachable only because the player has *exactly* the right number of keys are reported as `Unlockable` (purple), prompting the user that they have just enough.
-
-### Practical advice
-
-- **Use gates for small keys**, not for arbitrary items. The gate logic specifically handles consumables that the player has a finite supply of.
-- **Use a regular `access_rules` entry** for "do you have a non-consumable key?" requirements like big keys.
-- **`gate_bypass_rules` is optional.** Most packs don't need it; it's useful when a single late-game item makes all keys redundant.
-- See the official ALttPR pack for production-grade examples of gating an entire dungeon's chest sections off a shared key pool.
-
 ## Tips and pitfalls
 
 - **Comma vs array.** A comma inside one string is AND; a new array element is OR. Mixing them up is the most common logic bug.
@@ -244,6 +210,5 @@ This is what makes the runtime's "1 key required, 2 still needed" logic possible
 
 - [Authoring Locations](Authoring-Locations) — top-level format and per-location/section fields
 - [Authoring Locations — Visibility](Authoring-Locations-Visibility) — same syntax, applied to whether a section appears at all
-- [Authoring Items — Consumable](Authoring-Items-Consumable) — the item type used for gate items
 - [Map Location Colors](Map-Location-Colors) — user-facing meaning of each accessibility level
 - [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — authoritative JSON schema

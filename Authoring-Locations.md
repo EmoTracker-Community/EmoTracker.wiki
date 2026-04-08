@@ -32,7 +32,7 @@ Tracker:AddLocations("locations/overworld.json")
 - You can split your locations across any number of files. Order matters when one location's `parent` field references another location by name (the parent must already exist).
 - Legacy packs may use a single root-level `locations.json`, which EmoTracker still loads automatically. New packs should use explicit `Tracker:AddLocations(...)` calls.
 
-> Items typically need to be loaded **before** locations, so that location section fields like `gate_item` and `hosted_item` can resolve their item-code references at parse time.
+> Items typically need to be loaded **before** locations, so that location section fields like `hosted_item` can resolve their item-code references at parse time.
 
 ## Top-level structure
 
@@ -113,10 +113,6 @@ Each entry inside a location's `sections` array is its own object. Parsed in the
 | `capture_item` | boolean | no | `false` | If `true`, the section gets a [capturable item slot](Authoring-Locations-Captured-Items) next to its chests. |
 | `capture_item_layout` | string | no | the pack default | Which already-loaded layout to use for the section's capture-item picker popup. See [Captured Items](Authoring-Locations-Captured-Items). |
 | `hosted_item` | string | no | none | A code identifying an item that this section "hosts" — typically a dungeon prize or boss reward. See [Hosted Items](Authoring-Locations-Hosted-Items). |
-| `gate_item` | string | no | none | A code for the item the section is **gated** by (like a small key). When the user has enough of the gate item, the section becomes accessible. Used together with `gate_access_rules`. See [Accessibility Logic → Gates](Authoring-Locations-Accessibility-Logic#gates). |
-| `gate_access_rules` | array of string | no | none | Logic that runs *with* the gate item taken into account (e.g. logic for "after you've used the small key"). See [Accessibility Logic → Gates](Authoring-Locations-Accessibility-Logic#gates). |
-| `gate_bypass_rules` | array of string | no | none | Logic that lets the player bypass a gate without consuming the gate item. See [Accessibility Logic → Gates](Authoring-Locations-Accessibility-Logic#gates). |
-| `show_gate_item` | boolean | no | `true` | Whether to render the gate item icon next to the section. |
 | `access_rules` | array of string | no | always accessible | Logic for whether this section is reachable. See [Authoring Locations — Accessibility Logic](Authoring-Locations-Accessibility-Logic). |
 | `visibility_rules` | array of string | no | always visible | Logic for whether this section even appears in the UI. Same syntax as `access_rules` but applied to visibility. See [Authoring Locations — Visibility](Authoring-Locations-Visibility). |
 | `thumbnail` | string | no | none | Pack-relative image to show next to the section name. |
@@ -203,7 +199,7 @@ The deeper topics each get their own page so this one stays scannable:
 
 | Topic | Sub-page |
 |---|---|
-| Access and visibility logic syntax — codes, counts, sequence-break and glitch modifiers, inspect, gates | [Accessibility Logic](Authoring-Locations-Accessibility-Logic) |
+| Access and visibility logic syntax — codes, counts, sequence-break and inspect modifiers, Lua-backed custom rules | [Accessibility Logic](Authoring-Locations-Accessibility-Logic) |
 | Filtering when a section or map location appears in the UI | [Visibility Rules](Authoring-Locations-Visibility) |
 | Capturable item slots — letting the user mark which item was found at a section | [Captured Items](Authoring-Locations-Captured-Items) |
 | Hosted items — sections that grant an item when cleared (dungeon prizes, bosses) | [Hosted Items](Authoring-Locations-Hosted-Items) |
