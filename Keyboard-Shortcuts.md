@@ -45,7 +45,3 @@ When editing a Markdown text note:
 | Shortcut | Action |
 |---|---|
 | `Esc` | Exit edit mode and commit your changes |
-
-## Pack-specific shortcuts
-
-Individual game packs may define their own additional shortcuts and click behaviors through their Lua scripts. Those are documented (when documented at all) by the pack itself — open the pack's documentation with `F1` to see what it provides.
