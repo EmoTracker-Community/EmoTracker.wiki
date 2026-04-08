@@ -70,14 +70,14 @@ When you need different sizes within the same visual area, use multiple grids in
 
 ### Padding rows with blanks
 
-If a row has fewer items than the others and you want it visually centered or padded, use a [Blank](Authoring-Items-Blank) item code in the gap:
+If a row has fewer items than the others and you want it visually centered or padded, use a [Blank](Authoring-Items-Blank) item code in the gap, or just include "":
 
 ```json
 {
   "type": "itemgrid",
   "rows": [
     [ "sword",    "shield",   "bow"     ],
-    [ "blank_a",  "hookshot", "blank_b" ]
+    [ "blank_a",  "hookshot", "b"       ]
   ]
 }
 ```
