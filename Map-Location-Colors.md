@@ -42,7 +42,7 @@ If you can't tell which one EmoTracker is using, look for `application_settings.
   "accessibility_partial":       "DarkOrange",// Partially accessible
   "accessibility_inspect":       "CornflowerBlue", // Checkable but not reachable
   "accessibility_none":          "#ff3030",   // Inaccessible
-  "accessibility_cleared":       "#333333",   // Cleared
+  "accessibility_cleared":       "#333333"    // Cleared
 }
 ```
 
