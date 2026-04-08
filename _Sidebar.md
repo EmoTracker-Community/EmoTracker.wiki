@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 ### Users
+- [Item Types and Mouse Controls](Item-Types)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [Map Location Colors](Map-Location-Colors)
 - [Saving and Loading](Saving-and-Loading)
