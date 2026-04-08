@@ -6,11 +6,12 @@
 
 ## What you need before you start
 
-Three things have to be in place for autotracking to work:
+Four things have to be in place for autotracking to work:
 
 1. **A provider for the platform.** EmoTracker ships with two: **SNI** for SNES and **NWA** for BizHawk and other NWA-capable emulators. The provider is what actually talks to the game; your Lua just consumes the bytes the provider produces.
-2. **The pack's `AutoTracker` flag set in `manifest.json`.** Without it, the Package Manager won't show the autotracker icon next to your pack and the autotracker UI won't enable for users who load it.
-3. **A memory whitelist for the game in the EmoTracker service.** The runtime will not let your pack read any memory region the game's [`supported_games.json` entry](Service-Backend-Reference#supported_gamesjson) doesn't allow. If you need a region that isn't whitelisted, you have to PR a change to [`EmoTracker-Service`](https://github.com/EmoTracker-Community/EmoTracker-Service).
+2. **A `platform` value in your pack's `manifest.json`.** This is how the runtime decides which providers can talk to your pack — `AutoTrackingProviderRegistry.GetProvidersForPack` filters the registered providers to those whose `SupportedPlatforms` includes the pack's `platform`. If the manifest doesn't declare one, **no providers will match**, the autotracker context menu's `Provider` submenu will be empty, and autotracking won't work for your pack regardless of anything else you do. The valid values are the names of `EmoTracker.Data.Packages.GamePlatform`: `NES`, `SNES`, `N64`, `Gameboy`, `GBA`, `Gamecube`, `Genesis`. *(Advanced: instead of relying on platform matching, you can list specific provider UIDs in an `autotracker_providers` array in the manifest — only providers whose UID is listed will be offered for the pack.)*
+3. **The pack's `AutoTracker` flag set in `manifest.json`.** Without it, the Package Manager won't show the autotracker icon next to your pack and the autotracker UI won't enable for users who load it.
+4. **A memory whitelist for the game in the EmoTracker service.** The runtime will not let your pack read any memory region the game's [`supported_games.json` entry](Service-Backend-Reference#supported_gamesjson) doesn't allow. If you need a region that isn't whitelisted, you have to PR a change to [`EmoTracker-Service`](https://github.com/EmoTracker-Community/EmoTracker-Service).
 
 The user side (provider running, emulator connected, etc.) is documented at [Autotracking](Autotracking) — assume the user has done that part.
 
@@ -175,6 +176,7 @@ end
 
 ## Tips and pitfalls
 
+- **Set `platform` in `manifest.json`.** This is the most common reason a pack's autotracker submenu shows up empty in EmoTracker. The runtime filters providers by their `SupportedPlatforms` against your pack's declared platform; with no platform, no providers match. See the [What you need before you start](#what-you-need-before-you-start) section above for the valid values.
 - **Register watches in `autotracker_started`, not in `init.lua`.** The autotracker isn't connected when init.lua runs; calling `AddMemoryWatch` then attaches the watch to nothing meaningful.
 - **Whitelisted regions only.** Memory reads outside the game's `memory_watch_config.memory_range_whitelist` (in the service's [`supported_games.json`](Service-Backend-Reference#supported_gamesjson)) are silently rejected by the provider. If your pack needs a region that isn't whitelisted, open a PR against the service repo.
 - **Suspend location refresh during big updates.** The runtime already wraps the memory-watch callback in a `LocationDatabase.SuspendRefreshScope`, so multiple item writes in one callback batch into a single accessibility refresh. Don't fight that — do all your writes in the callback rather than scheduling them.
