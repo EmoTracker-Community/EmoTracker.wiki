@@ -4,6 +4,7 @@
 - [Item Types and Mouse Controls](Item-Types)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [Map Location Colors](Map-Location-Colors)
+- [Map Locations](Map-Locations)
 - [Saving and Loading](Saving-and-Loading)
 
 ### Developers
