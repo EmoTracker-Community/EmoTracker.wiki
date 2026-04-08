@@ -76,8 +76,8 @@ If a row has fewer items than the others and you want it visually centered or pa
 {
   "type": "itemgrid",
   "rows": [
-    [ "sword",    "shield",   "bow"     ],
-    [ "blank_a",  "hookshot", "b"       ]
+    [ "sword",    "shield",   "bow" ],
+    [ "blank_a",  "hookshot", ""    ]
   ]
 }
 ```
