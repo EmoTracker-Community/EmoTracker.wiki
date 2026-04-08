@@ -2,7 +2,7 @@
 
 Most of EmoTracker's main window is taken up by **items**: the icons you click to mark which abilities, weapons, dungeon prizes, and pickups you've collected on your run. Different items behave differently when you click them — a sword has multiple "levels" you can cycle through, a bottle is a counter, a heart container is a simple on/off, and so on.
 
-This page describes every kind of item a pack can show, and what the **left** and **right** mouse buttons do for each one.
+This page describes every kind of item a pack can show, and what the **left** and **right** mouse buttons do for each one. Examples are drawn from the official ALttPR pack so you can match what's described here to icons you've actually seen on the tracker.
 
 ## The basics
 
@@ -28,6 +28,12 @@ A simple **on / off** item — a single icon that's either active (full-color) o
 
 If the pack marks a toggle as **looping**, both buttons just flip its current state instead of pinning it on/off.
 
+**Examples in the official ALttPR pack:**
+- **Hookshot** — the iconic single-state pickup
+- **Hammer** — same idea, just a different icon
+- **Moon Pearl** — a key item that's either acquired or not
+- **Eastern Palace Big Key** — every dungeon big key is a plain toggle
+
 ### Progressive item
 
 A single icon that represents an item with **multiple levels**, where each level shows a different image. The classic example is a sword that goes through Fighter → Master → Tempered → Gold, all in one slot.
@@ -38,6 +44,11 @@ A single icon that represents an item with **multiple levels**, where each level
 | Right click | Go back to the **previous** stage |
 
 If the pack enables looping, advancing past the last stage wraps around to the first.
+
+**Examples in the official ALttPR pack:**
+- **Sword** — cycles through swordless / no sword / Fighter / Master / Tempered / Gold
+- **Gloves** — cycles through nothing / Power Glove / Titan's Mitt
+- **Bottles** — cycles 0 → 1 → 2 → 3 → 4 bottles, with the icon changing for each count
 
 ### Consumable item
 
@@ -50,6 +61,11 @@ A counter — an icon paired with a number. Used for things you collect multiple
 
 If the pack sets the item's "swap actions" option, left and right are swapped — left clicking decrements and right clicking increments. The pack chooses the increment size, so a single click might add 1, 5, or any other amount.
 
+**Examples in the official ALttPR pack:**
+- **Heart Piece** — counts up to 24, the total number of pieces in the seed
+- **Palace of Darkness Small Key** — most dungeon small keys are consumables; PoD has a max of 6
+- **GT Required Crystals** / **Ganon Required Crystals** — both use **swap actions**, so they start at 7 and you left-click to count *down* as you confirm crystals are required for entry / kill
+
 ### Progressive toggle item
 
 A hybrid of **progressive** and **toggle**: it has multiple stages *and* an on/off state. Useful for items where you want to track both "which version do I have?" and "is it currently equipped/usable?" in a single icon.
@@ -61,6 +77,11 @@ A hybrid of **progressive** and **toggle**: it has multiple stages *and* an on/o
 
 If the pack sets the item's "swap actions" option, left and right are swapped.
 
+**Examples in the official ALttPR pack:**
+- **Bow** — left-click to mark whether you have arrows; right-click to advance from "Bow + Arrows" to "Bow + Silver Arrows"
+- **Mushroom** — toggle whether it's in your inventory, then advance the stage to mark it as "given to the witch"
+- **Bombos / Ether / Quake** — the medallions cycle right-click through "no dungeon assigned" → "Misery Mire" → "Turtle Rock" → "both", letting you record the medallion check result without it taking three slots
+
 ### Composite toggle item
 
 A single icon that represents **two underlying toggle items** at once. The icon shown changes based on which combination of the two is active. Often used for things like a "boots + gloves" combo slot, where the icon morphs to show whichever pair you currently have.
@@ -69,6 +90,9 @@ A single icon that represents **two underlying toggle items** at once. The icon 
 |---|---|
 | Left click | Toggles the **first** linked item on/off |
 | Right click | Toggles the **second** linked item on/off |
+
+**Examples in the official ALttPR pack:**
+- **Boomerangs** — one slot backed by the separate Blue Boomerang and Red Boomerang toggles. Left-click flips the blue one, right-click flips the red one, and the icon shows whichever combination of the two you currently have.
 
 ### Badged toggle item
 
@@ -79,6 +103,8 @@ A toggle item with an extra "badge" overlay you can flip independently. The base
 | Left click | Same behavior as the underlying base item |
 | Right click | Toggle the **badge** on/off |
 
+The default ALttPR pack does not use badged toggles — you'll see them mostly in packs that need to track an extra flag on top of an existing item.
+
 ### Section chests proxy
 
 Some packs put a **chest counter** in the items grid that mirrors a location's remaining unchecked chests. It's the small numeric icon you sometimes see attached to a dungeon row alongside its prize.
@@ -88,18 +114,7 @@ Some packs put a **chest counter** in the items grid that mirrors a location's r
 | Left click | **Decrement** the available chest count by one (mark a chest checked) |
 | Right click | **Increment** the available chest count by one (un-check a chest) |
 
-### Static item
-
-A non-interactive icon. Static items are decorative or used internally by the pack to provide codes for logic without the user being able to change anything.
-
-| Button | What it does |
-|---|---|
-| Left click | *(nothing)* |
-| Right click | *(nothing)* |
-
-### Blank item
-
-An empty slot used for spacing in the items grid. Looks like nothing and does nothing.
+These are typically defined per-location rather than as standalone items, so they appear inline with dungeon rows on map-tracker layouts rather than in the main items grid.
 
 ## Quick reference
 
@@ -112,8 +127,6 @@ An empty slot used for spacing in the items grid. Looks like nothing and does no
 | **Composite toggle** | Toggle item A | Toggle item B |
 | **Badged toggle** | Same as base item | Toggle badge |
 | **Section chests proxy** | Decrement chest count | Increment chest count |
-| **Static** | — | — |
-| **Blank** | — | — |
 
 > The "swap actions" option (when a pack sets it on a Consumable or Progressive Toggle) reverses left and right for that item only.
 
