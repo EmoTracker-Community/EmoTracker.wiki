@@ -1,6 +1,6 @@
 # Authoring Layouts — Last Cleared Location
 
-A **last cleared location** element shows the most recently cleared location — a one-card display that updates whenever the player marks a location fully cleared. It's a small, stateless display useful as a "did you remember to clear this?" reminder, an undo target, or a streaming overlay element.
+A **last cleared location** element shows the most recently cleared location — a one-card display that updates whenever the player marks a location fully cleared. It's a small, stateless display useful as a streaming overlay element.
 
 > See [Authoring Layouts](Authoring-Layouts) for the file format and base fields. This page only covers fields specific to the `last_cleared_location` type.
 
