@@ -154,8 +154,6 @@ To customise the default disabled filter for your entire pack, add a `disabled_i
 
 After that, every item that doesn't override the filter at the item or field level inherits your custom spec.
 
-> **Don't set this from Lua.** `Tracker.DisabledImageFilterSpec` is the underlying property and is settable, but the supported authoring path is `settings.json` — that's the file the package loader reads, the value is reset to the tracker default whenever the pack is reloaded, and Lua-set values won't survive a reload cleanly.
-
 > Older packs may use `tracker_layout.json` for the same setting; that path is still loaded as a legacy fallback when `settings.json` is missing, but new packs should use `settings.json`.
 
 ## Chaining in practice
