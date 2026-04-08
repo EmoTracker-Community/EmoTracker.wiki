@@ -104,7 +104,7 @@ When the player clicks the chest in the Armos row to mark Eastern Palace's boss 
 
 ## Showing or hiding the hosted item icon
 
-By default the hosted item is rendered next to the section's chest list. If you want to suppress that — for example because the prize is already shown elsewhere on screen and you don't want the duplicate — there's no per-section flag for it; the related `show_gate_item` flag controls **gate** items, not hosted items.
+By default the hosted item is rendered next to the section's chest list. If you want to suppress that — for example because the prize is already shown elsewhere on screen and you don't want the duplicate — there's no per-section flag for it.
 
 If you need to truly hide the hosted item from the section UI, the cleanest approach is to use a [`sectionchests`](Authoring-Items-Section-Chests-Proxy) item somewhere else and reference the section by code instead of marking it as the section's hosted item.
 
