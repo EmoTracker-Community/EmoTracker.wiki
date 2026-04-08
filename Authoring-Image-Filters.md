@@ -1,4 +1,4 @@
-# Authoring — Image Filters
+# Image Filters
 
 EmoTracker supports a small but flexible **image filter system** that lets pack authors modify an image at load time without pre-generating the modified copy. The main use case is deriving an "inactive" version of an icon — greying it out, dimming it, overlaying a badge — but the same system is available anywhere a pack specifies an image.
 
