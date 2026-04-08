@@ -68,9 +68,9 @@ Captured items affect three things at runtime:
 
 The dashed outline disappears and the item's icon (specifically its `PotentialIcon`, so any current stage / state shows correctly) appears in its place. See [Map Locations → Captured Items](Map-Locations#capturable-item-slots) for the user-facing view.
 
-### 2. Inspect-only sections become "actually accessible"
+### 2. Inspect-level rules are excluded from the section's accessibility calculation
 
-`Section.RefreshAccessibility()` strips the `Inspect` modifier when a captured item is present:
+`Section.RefreshAccessibility()` switches to a different accessibility calculation when a capture is present:
 
 ```csharp
 if (CapturedItem != null)
@@ -79,7 +79,15 @@ else
     mCachedAccessibility = Min(mOwner.BaseAccessibilityLevel, AccessibilityRules.Accessibility);
 ```
 
-This means a section that was previously **blue** (inspect only) jumps up to its underlying access level (yellow, green, etc.) once the player has marked what's in it. The reasoning: if the player already knows what's there *and* knows they can reach it via inspect (a hint, a peek), then capturing it represents committing to that knowledge — no point holding the section in inspect-only state.
+The difference between the two paths is `AccessibilityWithoutModifiers`, which is identical to the normal calculation except that **rules whose result is `Inspect` are skipped entirely**.
+
+What that means in practice:
+
+- **A section that was already at SequenceBreak or Normal stays exactly where it was.** If a non-inspect rule was already producing the section's color, capturing changes nothing about the displayed accessibility.
+- **A section whose only path was an inspect rule loses its inspect color.** It re-evaluates against the *remaining* non-inspect rules — and if there are none (or none of them pass), the section drops back to whatever those rules produce, which is often `None` (red).
+- **Capturing does not make an unreachable section reachable.** It removes the inspect-level "you can peek at this" signal but doesn't add any new accessibility. A section the player can't actually retrieve right now will display as red after capture, not green.
+
+The reasoning: capturing is a *commitment* that the player has identified what's in the section. The inspect modifier exists to say "we can see what's here but can't grab it"; once the player has marked what's there, that signal is no longer useful. Whether they can actually go get it is a separate question that the non-inspect rules answer on their own.
 
 ### 3. Auto-pin (optional)
 
@@ -138,7 +146,7 @@ After the advance, the slot is cleared back to empty. This is intentional — th
 }
 ```
 
-The second rule (wrapped in `{...}`) makes this section show as **inspect** (blue) when the player has the telepathic tile reading. Once they capture the item that's in there, the modifier is stripped and the section flips to its true accessibility level — green if they have moon pearl + titan's mitt + flute, red if they don't.
+The second rule (wrapped in `{...}`) makes this section show as **inspect** (blue) when the player has the telepathic tile reading but is missing moon pearl, titan's mitt, or the flute. Once they capture the item that's in there, the inspect rule is dropped from the calculation and only the first rule contributes — so the section displays whatever level that rule produces on its own: **green** if they have all three items, **red** if they don't. Capturing doesn't make the section reachable; it just removes the "you can peek at this" signal.
 
 ### A custom capture picker layout
 
