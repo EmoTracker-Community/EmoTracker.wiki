@@ -16,6 +16,7 @@
 
 - [Developer Setup](Developer-Setup)
 - [Authoring a Manifest](Authoring-Manifest)
+- [Packaging Your Pack](Packaging-Your-Pack)
 - [Image Filters](Authoring-Image-Filters)
 
 </details>
