@@ -45,7 +45,6 @@ If you can't tell which one EmoTracker is using, look for `application_settings.
   "accessibility_inspect":       "CornflowerBlue", // Checkable but not reachable
   "accessibility_none":          "#ff3030",   // Inaccessible
   "accessibility_cleared":       "#333333",   // Cleared
-  "accessibility_unlockable":    "MediumPurple"
 }
 ```
 
@@ -77,8 +76,7 @@ This is by far the most common form of color vision deficiency, affecting roughl
   "accessibility_partial":       "#E69F00",
   "accessibility_inspect":       "#56B4E9",
   "accessibility_none":          "#D55E00",
-  "accessibility_cleared":       "#333333",
-  "accessibility_unlockable":    "#CC79A7"
+  "accessibility_cleared":       "#333333"
 }
 ```
 
@@ -97,8 +95,7 @@ Less common than red–green deficiency but still affects how the default palett
   "accessibility_partial":       "#FF7F0E",
   "accessibility_inspect":       "#7570B3",
   "accessibility_none":          "#D62728",
-  "accessibility_cleared":       "#333333",
-  "accessibility_unlockable":    "#A6761D"
+  "accessibility_cleared":       "#333333"
 }
 ```
 
@@ -117,8 +114,7 @@ If neither of the above feels right, this palette doesn't try to be safe for any
   "accessibility_partial":       "#FF8C00",
   "accessibility_inspect":       "#00BFFF",
   "accessibility_none":          "#FF1493",
-  "accessibility_cleared":       "#1A1A1A",
-  "accessibility_unlockable":    "#9370DB"
+  "accessibility_cleared":       "#1A1A1A"
 }
 ```
 
