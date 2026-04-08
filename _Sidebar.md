@@ -21,6 +21,6 @@
   - [Static](Authoring-Items-Static)
   - [Section Chests Proxy](Authoring-Items-Section-Chests-Proxy)
   - [Blank](Authoring-Items-Blank)
-- [Authoring — Image Filters](Authoring-Image-Filters)
+- [Image Filters](Authoring-Image-Filters)
 - [Hosting a Package Repository](Hosting-a-Package-Repository)
 - [Service Backend Reference](Service-Backend-Reference)
