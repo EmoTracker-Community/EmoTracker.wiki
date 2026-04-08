@@ -17,7 +17,7 @@ Parsed in `EmoTracker.Data/Items/ProgressiveItem.cs`. Matches the `progressive` 
 | `allow_disabled` | boolean | no | `true` | If `true`, EmoTracker prepends an automatic "off / stage 0" entry to the list. Set to `false` if you want to manage the unacquired state yourself (for example with a custom `stages[0]`). |
 | `initial_stage_idx` | integer | no | `-1` | Zero-based index of the stage the item should start in. `-1` means "the disabled stage", which is the first entry when `allow_disabled` is `true`. |
 | `loop` | boolean | no | `false` | If `true`, advancing past the last stage wraps around to the first. |
-| `disabled_img_mods` | string | no | — | Image filters applied to the automatically-generated disabled stage (used when `allow_disabled` is true). |
+| `disabled_img_mods` | string | no | — | [Image filter spec](Authoring-Image-Filters) applied to the automatically-generated disabled stage (used when `allow_disabled` is true). |
 
 ### Per-stage fields
 
@@ -26,7 +26,7 @@ Each entry in `stages` is its own object:
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `img` | string | **yes** | — | Path (relative to pack root) to this stage's image. |
-| `img_mods` | string | no | — | Comma-separated image filter spec applied to `img`. |
+| `img_mods` | string | no | — | Comma-separated [image filter spec](Authoring-Image-Filters) applied to `img`. |
 | `codes` | string | no | — | Comma-separated codes this stage provides. |
 | `inherit_codes` | boolean | no | `true` | If `true`, this stage's code set is the previous stage's codes **plus** anything in this stage's `codes`. If `false`, the inheritance chain resets and this stage only provides the codes declared here. |
 
@@ -142,6 +142,7 @@ Bottles in the official ALttPR pack use a progressive with a different image per
 ## See also
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
+- [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Item Types And Mouse Controls → Progressive](Item-Types#progressive) — user-facing click behavior
 - [Authoring Items — Progressive Toggle](Authoring-Items-Progressive-Toggle) — for items that also need an independent on/off state
 - [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema

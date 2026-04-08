@@ -31,7 +31,7 @@ Each entry in `images`:
 | `left` | boolean | **yes** | The active state of `item_left` this entry maps to. |
 | `right` | boolean | **yes** | The active state of `item_right` this entry maps to. |
 | `img` | string | **yes** | Path (relative to pack root) to the image to show when both states match. |
-| `img_mods` | string | no | Image filter spec applied to `img`. |
+| `img_mods` | string | no | [Image filter spec](Authoring-Image-Filters) applied to `img`. |
 
 You need an entry for every `(left, right)` combination you care about — typically all four of `(false,false)`, `(true,false)`, `(false,true)`, `(true,true)`.
 
@@ -96,6 +96,7 @@ After loading, players see a single Boomerangs slot; the icon reflects whichever
 ## See also
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
+- [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods`
 - [Authoring Items — Toggle](Authoring-Items-Toggle) — the simple toggle type used as the building block
 - [Item Types And Mouse Controls → Composite Toggle](Item-Types#composite-toggle) — user-facing click behavior
 - [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema

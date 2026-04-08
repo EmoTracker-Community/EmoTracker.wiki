@@ -157,5 +157,6 @@ my_pack/
 ## See also
 
 - [Authoring Items](Authoring-Items) — the items JSON format, with links to per-type sub-pages
+- [Authoring — Image Filters](Authoring-Image-Filters) — the `img_mods` / `disabled_img_mods` filter spec used across all item types
 - [Hosting a Package Repository](Hosting-a-Package-Repository) — once your pack is ready, publish it
 - [Service Backend Reference](Service-Backend-Reference) — technical reference for the service JSON files

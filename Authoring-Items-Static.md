@@ -16,7 +16,7 @@ Parsed in `EmoTracker.Data/Items/StaticItem.cs`. Matches the `static` branch in 
 |---|---|---|---|---|
 | `type` | `"static"` | **yes** | — | Literal string. |
 | `img` | string | **yes** | — | Path (relative to pack root) to the icon image. |
-| `img_mods` | string | no | — | Comma-separated image filter spec applied to `img`. |
+| `img_mods` | string | no | — | Comma-separated [image filter spec](Authoring-Image-Filters) applied to `img`. |
 | `codes` | string | **yes** | — | Comma-separated codes this item provides. Always active. |
 | `capturable` | boolean | no | `false` | Whether this item can be picked in a section's capture slot. Unlike most types, `static` defaults to **false**. |
 
@@ -66,6 +66,7 @@ A purely decorative static item with no codes still serves a purpose: it occupie
 ## See also
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
+- [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods`
 - [Authoring Items — Blank](Authoring-Items-Blank) — for a purely empty placeholder with no codes
 - [Item Types And Mouse Controls → Static](Item-Types#static) — user-facing behavior
 - [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema

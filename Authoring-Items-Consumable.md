@@ -12,9 +12,9 @@ Parsed in `EmoTracker.Data/Items/ConsumableItem.cs`. Matches the `consumable` br
 |---|---|---|---|---|
 | `type` | `"consumable"` | **yes** | — | Literal string. |
 | `img` | string | **yes** | — | Path (relative to pack root) to the "full" (non-empty) image. |
-| `img_mods` | string | no | — | Comma-separated image filter spec applied to `img`. |
+| `img_mods` | string | no | — | Comma-separated [image filter spec](Authoring-Image-Filters) applied to `img`. |
 | `disabled_img` | string | no | derived from `img` | Image used when the count is at the minimum. If omitted, EmoTracker derives one by applying `disabled_img_mods` (or the pack-level default filter) to `img`. |
-| `disabled_img_mods` | string | no | inherited | Image filters applied to the empty-state image. |
+| `disabled_img_mods` | string | no | inherited | [Image filter spec](Authoring-Image-Filters) applied to the empty-state image. |
 | `codes` | string | **yes** | — | Comma-separated codes this consumable provides. |
 | `initial_quantity` | integer | no | `0` | Starting count. |
 | `min_quantity` | integer | no | `0` | Lowest count the user can decrement to. |
@@ -118,5 +118,6 @@ With `swap_actions: true`, left-clicking decrements (the natural "I confirmed on
 ## See also
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
+- [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Item Types And Mouse Controls → Consumable](Item-Types#consumable) — user-facing click behavior
 - [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema

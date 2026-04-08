@@ -32,9 +32,9 @@ Each entry in `stages` is its own object. **Unlike the `progressive` type, codes
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `img` | string | **yes** | — | Path (relative to pack root) to the active-state image for this stage. |
-| `img_mods` | string | no | — | Image filter spec applied to `img`. |
+| `img_mods` | string | no | — | [Image filter spec](Authoring-Image-Filters) applied to `img`. |
 | `disabled_img` | string | no | derived | Path to the inactive-state image for this stage. Derived from `img` + disabled filter if omitted. |
-| `disabled_img_mods` | string | no | inherited | Image filters applied when deriving / loading the inactive image. |
+| `disabled_img_mods` | string | no | inherited | [Image filter spec](Authoring-Image-Filters) applied when deriving / loading the inactive image. |
 | `codes` | string | **yes** | — | Public codes this stage provides **while active**. Inactive stages provide nothing. |
 | `secondary_codes` | string | no | — | Pack-internal "private" codes (not exposed to logic checks). Useful if you want to match against a stage from another item or a script without affecting public logic. |
 
@@ -114,6 +114,7 @@ The ALttPR medallion trackers use a progressive toggle where each stage represen
 ## See also
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
+- [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Authoring Items — Progressive](Authoring-Items-Progressive) — if you don't need the on/off dimension
 - [Item Types And Mouse Controls → Progressive Toggle](Item-Types#progressive-toggle) — user-facing click behavior
 - [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema

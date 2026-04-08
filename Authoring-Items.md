@@ -80,8 +80,8 @@ Many item types accept a `codes` field (sometimes on each stage). **Codes** are 
 Most item types accept an `img` field (and some also accept `img_mods`, `disabled_img`, `disabled_img_mods`, etc.) for per-state images.
 
 - Image paths are **relative to the pack root**.
-- `img_mods` is a **comma-separated string of image filter names** applied to the referenced image at load time. Common values include `@disabled` (dim/greyscale), `@overlay,badge.png` (layer a second image on top), and custom filters defined by your pack. The exact set of supported filters is part of the pack runtime and isn't covered on this page.
-- `disabled_img` is a separate image used for the "off" / "potential" state. If you don't supply one, EmoTracker derives it by applying `DisabledImageFilterSpec` (or the pack-level default filter) to the main image.
+- `img_mods` is a **comma-separated filter spec** applied to the referenced image at load time. See [Authoring — Image Filters](Authoring-Image-Filters) for the full syntax and list of built-in filters (`grayscale`, `dim`, `brightness`, `saturation`, `overlay`, and `@disabled`).
+- `disabled_img` is a separate image used for the "off" / "potential" state. If you don't supply one, EmoTracker derives it by applying `disabled_img_mods` (or the pack-level default filter, `grayscale, dim`) to the main image — see [Image Filters → The default disabled filter](Authoring-Image-Filters#the-default-disabled-filter).
 - Images should be PNG with transparency. Size is up to you — the tracker scales them to fit the grid — but 32×32 or 48×48 per item is typical.
 
 ## Item types
@@ -107,6 +107,7 @@ Each type has its own left-click / right-click semantics. The [Item Types And Mo
 ## See also
 
 - [Developer Setup](Developer-Setup) — tooling, schema validation, Lua/JSON learning resources
+- [Authoring — Image Filters](Authoring-Image-Filters) — the `img_mods` / `disabled_img_mods` filter spec
 - [Item Types And Mouse Controls](Item-Types) — the user-facing overview of each type's behavior
 - [Hosting a Package Repository](Hosting-a-Package-Repository) — publishing your finished pack
 - [items.json JSON schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — the authoritative schema file

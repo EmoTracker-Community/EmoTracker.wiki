@@ -12,9 +12,9 @@ Parsed in `EmoTracker.Data/Items/ToggleItem.cs`. Matches the `toggle` branch in 
 |---|---|---|---|---|
 | `type` | `"toggle"` | **yes** | — | Literal string. |
 | `img` | string | **yes** | — | Path (relative to pack root) to the active-state image. |
-| `img_mods` | string | no | — | Comma-separated image filter spec applied to `img`. |
+| `img_mods` | string | no | — | Comma-separated image filter spec applied to `img`. See [Authoring — Image Filters](Authoring-Image-Filters). |
 | `disabled_img` | string | no | derived from `img` | Path to the inactive-state image. If omitted, EmoTracker derives one by applying `disabled_img_mods` (or the pack-level default filter) to `img`. |
-| `disabled_img_mods` | string | no | inherited | Image filters applied when deriving / loading the inactive image. |
+| `disabled_img_mods` | string | no | inherited | [Image filter spec](Authoring-Image-Filters) applied when deriving / loading the inactive image. |
 | `codes` | string | **yes** | — | Comma-separated list of codes this item provides while active. |
 | `initial_active_state` | boolean | no | `false` | Whether the item starts in the on state. |
 | `loop` | boolean | no | `false` | If `true`, both mouse buttons toggle the state instead of pinning it on (left) / off (right). |
@@ -79,5 +79,6 @@ A looping toggle is useful when the item is something you regularly flip on and 
 ## See also
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
+- [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Item Types And Mouse Controls → Toggle](Item-Types#toggle) — user-facing click behavior
 - [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema

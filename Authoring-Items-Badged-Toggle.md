@@ -16,9 +16,9 @@ Parsed in `EmoTracker.Data/Items/ToggleBadgedItem.cs`. Matches the `toggle_badge
 | `base_item` | string | **yes** | — | A code identifying the **underlying item** whose icon this badge sits on top of. Must resolve to an item already loaded earlier. |
 | `codes` | string | **yes** | — | Comma-separated codes that the **badge** provides while active. These are independent from the base item's codes. |
 | `img` | string | **yes** | — | Path (relative to pack root) to the badge overlay image (active state). |
-| `img_mods` | string | no | — | Image filter spec applied to `img`. |
+| `img_mods` | string | no | — | [Image filter spec](Authoring-Image-Filters) applied to `img`. |
 | `disabled_img` | string | no | derived | Path to the badge's inactive-state image. If omitted, EmoTracker derives one from `img` by applying the disabled filter. |
-| `disabled_img_mods` | string | no | inherited | Image filters applied when deriving / loading the inactive badge image. |
+| `disabled_img_mods` | string | no | inherited | [Image filter spec](Authoring-Image-Filters) applied when deriving / loading the inactive badge image. |
 | `initial_active_state` | boolean | no | `false` | Whether the badge starts active. |
 
 Plus the standard base fields from [Authoring Items → Fields every item shares](Authoring-Items#fields-every-item-shares).
@@ -82,6 +82,7 @@ Because the badge is applied **after** whatever image the base item is currently
 ## See also
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
+- [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Authoring Items — Toggle](Authoring-Items-Toggle) — the plain toggle type that a badge often wraps
 - [Item Types And Mouse Controls → Badged Toggle](Item-Types#badged-toggle) — user-facing click behavior
 - [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
