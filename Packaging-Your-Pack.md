@@ -61,7 +61,7 @@ EmoTracker doesn't watch the filesystem for changes — when you edit a file, yo
 **The fastest way to reload is:**
 
 - **Press `F5`** in the main window, or
-- **Click the reload icon in the status bar** (bottom-right of the main window)
+- **Click the reload icon in the status bar** (bottom-left of the main window)
 
 Both invoke the same `RefreshCommand`, which calls `Tracker.Reload()` — that resets the pack's runtime state, re-runs your `init.lua`, and re-parses every items / locations / layouts file you load from it. Use this for **anything** you edit inside the pack: items, locations, layouts, Lua scripts, the pack-level `settings.json`, image files, etc.
 
