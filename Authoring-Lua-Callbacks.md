@@ -29,8 +29,8 @@ Implemented in `EmoTracker.Data/ScriptManager.cs:InvokeStandardCallback`. Every 
 | `tracker_on_accessibility_updated` | Right after the runtime finishes refreshing accessibility state. Useful for any cross-location bookkeeping that needs the latest accessibility values to be in place. |
 | `tracker_on_begin_loading_save_file` | Just before the runtime starts loading state from a save file. Use it to clear any in-Lua caches that might collide with the loaded state. |
 | `tracker_on_finish_loading_save_file` | Just after a save file finishes loading. Use it to recompute anything derived from item / location state. |
-| `autotracker_started` | When the user has connected the autotracker. The right place to call `ScriptHost:AddMemoryWatch(...)` for the regions your pack reads. See [Authoring Lua — Autotracking](Authoring-Lua-Autotracking). |
-| `autotracker_stopped` | When the autotracker disconnects. Use it to clean up any state your pack tracked specifically for the connected session. |
+| `autotracker_started` | When the user has connected the autotracker. **Not** the place to register memory watches — those have to be registered at pack init for the autotracker icon to appear at all. Use this for per-connection setup like notifications, logging, or resetting session-specific Lua state. Optional. See [Authoring Lua — Autotracking](Authoring-Lua-Autotracking) for the full lifecycle. |
+| `autotracker_stopped` | When the autotracker disconnects. Use it for matching teardown of anything `autotracker_started` set up. Your registered memory watches are **not** removed — they stay registered and resume polling the next time a provider connects. |
 
 ## Re-entrancy protection
 
@@ -93,26 +93,30 @@ end
 
 For per-item save data, use the [LuaItem](Authoring-Lua-Items) `SaveFunc` / `LoadFunc` instead — they integrate with the standard save/load pipeline cleanly.
 
-### Wire autotracking on connection
+### React to an autotracker connection
 
 ```lua
+-- Register watches at pack init time, NOT inside autotracker_started.
+-- The autotracker icon won't even appear until at least one watch exists.
+ScriptHost:AddMemoryWatch("Items",    0x7EF340, 0x100, items_callback)
+ScriptHost:AddMemoryWatch("Dungeons", 0x7EF4C0, 0x040, dungeons_callback)
+
+function items_callback(segment)
+    -- Read bytes via segment:ReadUInt8/16/etc. and update items
+    local bow = segment:ReadUInt8(0x7EF340)
+    -- ...
+    return true
+end
+
+-- Optional: do per-connection setup (logging, notifications, session resets)
 function autotracker_started()
-    print("Autotracker connected, registering watches...")
-    ScriptHost:AddMemoryWatch("Items", 0x7EF340, 0x100, items_callback)
-    ScriptHost:AddMemoryWatch("Dungeons", 0x7EF4C0, 0x40, dungeons_callback)
+    print("Autotracker connected")
 end
 
 function autotracker_stopped()
     print("Autotracker disconnected")
-    -- Memory watches are automatically removed when the autotracker stops,
-    -- but you can also remove them explicitly via ScriptHost:RemoveMemoryWatch
-end
-
-function items_callback(segment)
-    -- read bytes via segment:ReadUInt8/16/etc.
-    local bow = segment:ReadUInt8(0x7EF340)
-    -- ... update items based on the bytes ...
-    return true
+    -- Watches stay registered; nothing to clean up unless you have
+    -- session-specific Lua state of your own.
 end
 ```
 
@@ -125,6 +129,7 @@ See [Authoring Lua — Autotracking](Authoring-Lua-Autotracking) for the full me
 - **Don't write callbacks with the same name as a built-in Lua function.** Avoid `print`, `pairs`, `ipairs`, etc. as callback names.
 - **Be careful with `tracker_on_accessibility_updating` / `_updated`.** They fire on **every** accessibility refresh, which can be many times per second during normal play. Keep them fast — don't do heavy work in them, and use the re-entrancy guard to your advantage instead of fighting it.
 - **`autotracker_started` doesn't fire until a device is selected and connected.** It's not "the user opened the autotracker menu" — it's "memory reads are now actually happening".
+- **Don't put `AddMemoryWatch` calls inside `autotracker_started`.** The autotracker icon depends on at least one watch existing — if you wait until `autotracker_started` fires to register watches, the icon never appears, the user can't connect, and the callback never gets called. Register watches in `init.lua` (or scripts loaded from it).
 - **Save/load callbacks fire around the *whole* save file**, not per-item. They're for global state, not per-item persistence; for per-item state see [Lua Items](Authoring-Lua-Items).
 
 ## See also

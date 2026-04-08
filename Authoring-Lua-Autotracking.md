@@ -17,13 +17,15 @@ The user side (provider running, emulator connected, etc.) is documented at [Aut
 
 ## The autotracker lifecycle
 
-From your script's perspective, the lifecycle has three phases:
+The most important thing to understand about EmoTracker's autotracker is that **memory watches must exist before the icon ever appears**. The status-bar autotracker icon's `Active` property is computed as `mApplicableProviders.Count > 0 && mActiveMemoryUpdates.Count > 0` (in `AutoTrackerExtension`). If your pack hasn't called `ScriptHost:AddMemoryWatch(...)` at least once, the icon is hidden — there's nothing for the user to click on to start autotracking.
 
-1. **Pack loaded, autotracker not yet connected.** Your script has run, items / locations / layouts are registered, but no memory watches exist. The autotracker icon in EmoTracker is gray.
-2. **`autotracker_started` fires.** The user has selected a provider and device and clicked Start. Now is when you should register your memory watches via `ScriptHost:AddMemoryWatch(...)`. The icon turns green.
-3. **`autotracker_stopped` fires.** The user clicked Stop, or the connection dropped, or the pack was unloaded. The runtime automatically removes the memory watches you registered, so cleanup is usually a no-op.
+That makes the lifecycle look like this:
 
-While step 2 is active, the runtime polls each memory watch you registered at its declared period and invokes your Lua callback with the freshly-read bytes.
+1. **Pack init runs.** Your `init.lua` (and any scripts it loads) registers items, locations, layouts, **and creates all of your memory watches** via `ScriptHost:AddMemoryWatch(...)`. The watches exist immediately but no callbacks fire yet — the runtime only polls them when a provider is actively connected.
+2. **The autotracker icon appears in the status bar.** Now that watches exist, the user has something to interact with. They right-click the icon, pick a provider and device, and click Start.
+3. **`autotracker_started` fires (optional).** The runtime is now polling your watches and feeding them bytes. If you have any per-connection setup — a one-time notification, marking session-specific state dirty, etc. — this is the place. **You do NOT register watches here.**
+4. **Memory-watch callbacks run.** The runtime polls each registered watch at its declared period and invokes your callback whenever the bytes change.
+5. **`autotracker_stopped` fires.** The user clicked Stop, the connection dropped, or the pack is unloading. The runtime stops polling your watches but does **not** remove them — they're still registered, ready to resume the next time a provider connects.
 
 ## Registering a memory watch
 
@@ -37,7 +39,9 @@ The single API call you need is [`ScriptHost:AddMemoryWatch(name, startAddress, 
 | `callback` | function | A Lua function `function(segment) ... end` invoked each time the runtime polls and the bytes might have changed. |
 | `period` | integer | Polling period in milliseconds. Defaults to `1000` (one read per second) if you omit it. |
 
-The function returns an `IMemorySegment` handle you can pass to `ScriptHost:RemoveMemoryWatch(segment)` later if you want to remove the watch manually. In normal use you don't need to — the runtime cleans up automatically when the autotracker disconnects or the pack is unloaded.
+The function returns an `IMemorySegment` handle you can pass to `ScriptHost:RemoveMemoryWatch(segment)` later if you want to remove the watch manually. In normal use you don't need to — the runtime tears the whole Lua state (including any registered watches) down when the pack is unloaded.
+
+`AddMemoryWatch` does **not** require an active provider — you can (and should) call it from `init.lua` while no autotracker is connected. The watch sits registered until a provider connects, at which point the runtime starts polling it.
 
 ### The callback contract
 
@@ -59,13 +63,16 @@ The callback should return `true` to indicate it processed the update successful
 
 ## A first watch
 
+Register watches at pack init time, not from inside a callback. The typical pattern is to put your autotracking code in its own file and load it from `init.lua`:
+
+```lua
+-- scripts/init.lua
+ScriptHost:LoadScript("scripts/autotracker.lua")
+-- ...rest of init: AddItems, AddLocations, AddLayouts, etc.
+```
+
 ```lua
 -- scripts/autotracker.lua
-
-function autotracker_started()
-    print("Autotracker connected; registering watches")
-    ScriptHost:AddMemoryWatch("ItemsAndDungeons", 0x7EF340, 0x200, items_callback, 500)
-end
 
 function items_callback(segment)
     -- Sword level lives at 0x7EF359 in ALttPR
@@ -78,9 +85,11 @@ function items_callback(segment)
 
     return true
 end
+
+ScriptHost:AddMemoryWatch("ItemsAndDungeons", 0x7EF340, 0x200, items_callback, 500)
 ```
 
-This registers a single watch covering 512 bytes starting at `0x7EF340`, polled every 500ms. Each time the runtime detects a change in those bytes, `items_callback` runs and reads the specific addresses it cares about.
+This registers a single watch covering 512 bytes starting at `0x7EF340`, polled every 500ms while a provider is connected. The watch exists from the moment `autotracker.lua` is loaded — that's what makes the autotracker icon appear in the status bar, where the user can then connect a provider.
 
 ## Updating items from memory
 
@@ -127,14 +136,13 @@ These setters trigger location-database refreshes immediately, so write all the 
 For larger games it's often cleaner to break memory access into several focused watches with their own callbacks rather than reading everything from one big region. Each watch has its own period, so you can poll high-churn regions (current room, current health) more often than rarely-changing ones (item state):
 
 ```lua
-function autotracker_started()
-    ScriptHost:AddMemoryWatch("Items",      0x7EF340, 0x100, items_callback,      500)
-    ScriptHost:AddMemoryWatch("Dungeons",   0x7EF4C0, 0x040, dungeon_callback,   1000)
-    ScriptHost:AddMemoryWatch("RoomFlags",  0x7EF000, 0x100, room_flags_callback, 250)
-end
+-- scripts/autotracker.lua, loaded from init.lua
+ScriptHost:AddMemoryWatch("Items",      0x7EF340, 0x100, items_callback,      500)
+ScriptHost:AddMemoryWatch("Dungeons",   0x7EF4C0, 0x040, dungeon_callback,   1000)
+ScriptHost:AddMemoryWatch("RoomFlags",  0x7EF000, 0x100, room_flags_callback, 250)
 ```
 
-Each callback handles one logical chunk of the game's state. The runtime polls them independently and only invokes a callback when its bytes have actually changed since the last read.
+Each callback handles one logical chunk of the game's state. The runtime polls them independently when a provider is connected, and only invokes a callback when its bytes have actually changed since the last read.
 
 ## Reading from outside any registered watch
 
@@ -157,14 +165,12 @@ These calls go through the active provider directly and don't get cached, so use
 
 ## Removing watches manually
 
-The runtime automatically removes all your watches when the autotracker stops or the pack unloads, so 99% of packs never need to remove a watch explicitly. If you do need to (e.g., a watch that should only be active during a specific phase of a run), keep the segment handle the registration call returns and pass it back later:
+Watches you register stay registered until the pack unloads, regardless of whether a provider is currently connected. The runtime tears them down with the rest of the Lua state when the user switches packs or quits, so 99% of packs never need to remove a watch explicitly.
+
+If you do need to (e.g., a watch that should only be active during a specific phase of a run), keep the segment handle the registration call returns and pass it back later:
 
 ```lua
-local mode_watch
-
-function autotracker_started()
-    mode_watch = ScriptHost:AddMemoryWatch("Mode", 0x7E0010, 1, mode_callback)
-end
+local mode_watch = ScriptHost:AddMemoryWatch("Mode", 0x7E0010, 1, mode_callback)
 
 function some_event()
     if mode_watch ~= nil then
@@ -174,14 +180,17 @@ function some_event()
 end
 ```
 
+Note that removing **all** of your watches will hide the autotracker icon entirely (since `mActiveMemoryUpdates.Count` is the second condition for `Active`). Don't tear down all your watches as cleanup unless you specifically intend the icon to disappear.
+
 ## Tips and pitfalls
 
 - **Set `platform` in `manifest.json`.** This is the most common reason a pack's autotracker submenu shows up empty in EmoTracker. The runtime filters providers by their `SupportedPlatforms` against your pack's declared platform; with no platform, no providers match. See the [What you need before you start](#what-you-need-before-you-start) section above for the valid values.
-- **Register watches in `autotracker_started`, not in `init.lua`.** The autotracker isn't connected when init.lua runs; calling `AddMemoryWatch` then attaches the watch to nothing meaningful.
+- **Register watches at pack init, not in `autotracker_started`.** The autotracker icon is hidden until at least one watch is registered (its `Active` state is `mApplicableProviders.Count > 0 && mActiveMemoryUpdates.Count > 0`). If you wait until `autotracker_started` to call `AddMemoryWatch`, the user has nothing to click on to *get* `autotracker_started` to fire — autotracking never starts. Always register watches in `init.lua` (or scripts loaded from it).
+- **`autotracker_started` is for per-connection setup, not registration.** Use it for things like "log a message", "send a notification", or "reset session-specific state". You don't need to implement it at all if you don't have anything connection-specific to do.
 - **Whitelisted regions only.** Memory reads outside the game's `memory_watch_config.memory_range_whitelist` (in the service's [`supported_games.json`](Service-Backend-Reference#supported_gamesjson)) are silently rejected by the provider. If your pack needs a region that isn't whitelisted, open a PR against the service repo.
 - **Suspend location refresh during big updates.** The runtime already wraps the memory-watch callback in a `LocationDatabase.SuspendRefreshScope`, so multiple item writes in one callback batch into a single accessibility refresh. Don't fight that — do all your writes in the callback rather than scheduling them.
 - **Don't read everything in one watch.** Smaller watches with focused callbacks are easier to debug and let you set per-watch polling frequencies.
-- **Watch out for stale state.** If the user disconnects and reconnects the autotracker, your `autotracker_started` runs again and any per-session state should be reset. Don't rely on local variables surviving across sessions.
+- **Watch out for stale state across reconnects.** When the user disconnects and reconnects the autotracker, your watches resume polling but any per-session Lua state your callbacks accumulate isn't automatically reset. If you need to flush something on each new connection, do it in `autotracker_started`.
 - **Be defensive about item lookups.** `Tracker:FindObjectForCode("sword")` returns `nil` if no item provides that code. Check for `nil` before writing to its properties — failing silently with a `nil reference` error in the script console is much harder to debug than an explicit branch.
 - **Use the right item-state property.** Setting `Active` on a progressive item won't do anything; setting `CurrentStage` on a toggle won't either. Match the property to the item type.
 - **Don't sleep, loop, or block in the callback.** The runtime polls memory on a timer; tying it up with long-running work blocks the next poll and stutters the UI.
