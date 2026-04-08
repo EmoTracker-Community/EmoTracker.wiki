@@ -1,276 +1,155 @@
 # Hosting a Package Repository
 
-This page documents the JSON formats used by the EmoTracker client to discover game packs and how to set up your own package repository so users can install your packs from inside EmoTracker.
+This page is a practical guide for **pack authors** who want to publish their EmoTracker packs to other users — by hosting their own package repository, testing it locally, and (optionally) getting it listed in the official community repository list that ships with EmoTracker.
 
-It is intended for **pack authors and repository hosts**. If you only want to install packs, use the in-app Package Manager instead.
+If you only want to install packs, use the in-app Package Manager instead.
 
-> **Status:** Reflects the formats consumed by the `avalonia` branch of `EmoTracker-Community/EmoTracker`. The reference implementation lives in `EmoTracker.Data/Packages/PackageRepository.cs` and `EmoTracker.Data/Packages/PackageManager.cs`.
+> Looking for the deeper backend internals (`supported_games.json`, the community `package_repositories.json`, client cache policies, etc.)? See **[Service Backend Reference](Service-Backend-Reference)**.
 
-## Overview
+## What "hosting a repository" actually means
 
-When EmoTracker starts, it talks to a "service" — a static collection of JSON files (and optional images/zips) hosted over HTTPS. The service tells the client:
+A package repository is just a single static file — `repository.json` — served over HTTPS, plus the pack `.zip` files it points at. EmoTracker downloads that JSON, lists each pack it describes in the Package Manager, and downloads the linked zip when the user clicks Install.
 
-1. **Which games are supported** and what their metadata is (`supported_games.json`).
-2. **Which package repositories the community publishes** (`package_repositories.json`).
-3. For each repository, **which packs are available**, where to download them, and which features they support (`repository.json`).
+You do **not** need to run a server, an API, or any backend code. Anything that can serve static files over HTTPS works:
 
-The community service is hosted at:
+- **GitHub Pages** — most community repositories use this. Create a repo, enable Pages, commit `repository.json` and your `.zip` files. Done.
+- **Raw GitHub URLs** — point at `https://raw.githubusercontent.com/<user>/<repo>/<branch>/repository.json` directly, with no Pages setup.
+- **Your own web server** — any static HTTPS host works.
 
-```
-https://emotracker-community.github.io/EmoTracker-Service/service/
-```
-
-…and is the default value of the `service_base_url` setting in the EmoTracker client. Anyone can host their own repository (just a `repository.json` plus the `.zip` files it links to) and either:
-
-- Have it added to the official `package_repositories.json` so it ships with every install, or
-- Have users add it manually as an "additional repository" in the EmoTracker settings.
-
-You do **not** need to host your own copy of `supported_games.json` or `package_repositories.json` to publish a pack — only `repository.json` and the zip files it points at.
-
-## File layout
-
-A complete service looks like this:
-
-```
-service/
-├── supported_games.json         # Master list of games + memory access policy
-├── package_repositories.json    # Map of community repositories
-├── games/                       # Game logo images referenced from supported_games.json
-│   ├── alttpr_logo.png
-│   └── ...
-└── packages/
-    ├── repository.json          # The official EmoTracker repository
-    └── *.zip                    # Pack downloads referenced by repository.json
-```
-
-A **third-party repository** only needs:
+The minimum filesystem layout for a third-party repository is:
 
 ```
 your-host/
 ├── repository.json
-└── your_pack.zip                # (Or hosted anywhere else reachable by URL)
+└── your_pack.zip      # Or hosted anywhere else reachable by URL
 ```
 
-## `supported_games.json`
+## Step 1: Build your pack zip
 
-The master list of games EmoTracker recognizes. The top-level value is an **object keyed by game key**. Each pack's `game_name` field must match one of these keys for the pack to be associated with a game in the UI.
+Author your pack as usual and produce a `.zip`. Decide on its **`uid`** before you publish — this is the identity the client uses forever, so pick something specific and namespaced.
 
-Parsed in `PackageManager.cs:OnGameListDownloadCompleted`.
+A good convention is `<game>_<feature>_<author>`, e.g. `alttpr_keysanity_yourname`. Avoid generic IDs like `tracker` or `pack` — `uid` collisions across repositories will cause one pack to overwrite another on install.
 
-### Schema
+## Step 2: Write your `repository.json`
 
-```jsonc
-{
-  "<game key>": {
-    "name":             "<display name>",        // optional, defaults to the key
-    "series":           "<series name>",         // optional
-    "image":            "games/<file>.png",      // optional, resolved against service_base_url
-    "priority":         0,                       // optional int, default 10000 (lower = higher in list)
-    "series_priority":  1,                       // optional int, default 10000
-    "memory_watch_config": {                     // optional; controls autotracker memory access
-      "memory_range_whitelist": [
-        "0x00ffb0:0x00ffdf",
-        "0x7e0000:0x7e00b0"
-      ],
-      "memory_range_blacklist": []
-    }
-  }
-}
-```
+This is the file every host serves. It lists the repository's display name and one entry per pack.
 
-### Field notes
-
-- **`name`** — Display name shown in the package manager. If omitted, the JSON key is used.
-- **`series`** — Used to group games together in the UI. Free-form string.
-- **`image`** — A path **relative to `service_base_url`** (so `games/alttpr_logo.png` resolves to `<service_base_url>games/alttpr_logo.png`). If omitted, a default banner is used.
-- **`priority` / `series_priority`** — Sort order. Lower numbers appear first; the default of `10000` puts unspecified games at the bottom. Note that `Development` uses `series_priority: 10001` to push it to the very end.
-- **`memory_watch_config`** — Defines which memory regions an autotracker is allowed to read for this game. This is a **security boundary**, not a hint:
-  - Each entry is a string `"0xBEGIN:0xEND"` (hexadecimal, inclusive). Parsing is done by `PackageManager.Game.MemoryRange.TryParse`.
-  - `END` must be `>=` `BEGIN`, otherwise the entry is rejected.
-  - **If the `memory_watch_config` block exists but fails to parse, the entire address space is blacklisted** (`0x0` – `0xFFFFFFFFFFFFFFFF`). Be careful with the syntax.
-  - If the block is omitted entirely, no whitelist/blacklist is applied for the game.
-
-### Example
+### Minimum valid example
 
 ```json
 {
-  "A Link to the Past Randomizer": {
-    "name": "The Legend of Zelda: A Link to the Past",
-    "series": "Legend of Zelda",
-    "series_priority": 1,
-    "priority": 0,
-    "image": "games/alttpr_logo.png",
-    "memory_watch_config": {
-      "memory_range_whitelist": [
-        "0x00ffb0:0x00ffdf",
-        "0x7e0000:0x7e00b0",
-        "0x7ef000:0x7ef500"
-      ],
-      "memory_range_blacklist": []
-    }
-  }
-}
-```
-
-## `package_repositories.json`
-
-A flat object mapping a **display name** to a **URL pointing at a `repository.json`**. This is how the community curates the default list of repositories that ship with EmoTracker.
-
-Parsed in `PackageManager.cs:OnRepositoryListDownloadCompleted`.
-
-### Schema
-
-```json
-{
-  "<display name>": "https://example.com/path/to/repository.json",
-  "...": "..."
-}
-```
-
-### Behavior
-
-- The client downloads this file at startup, then for each entry constructs a `PackageRepository` and downloads its `repository.json`.
-- On reload, repositories that are no longer in the list are removed; new ones are added.
-- After processing the community list, any user-configured "additional repositories" (from `ApplicationSettings.AdditionalRepositories`) are loaded as well, so users can subscribe to repositories that aren't in the official list.
-- The display-name key is what appears in the UI when the repository's own `name` field (see below) is missing or hasn't loaded yet.
-
-### Adding your repository
-
-You have two options:
-
-1. **Have it added to the community list.** Open a PR against [`EmoTracker-Service/service/package_repositories.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/service/package_repositories.json) adding a new key/URL pair pointing at your `repository.json`. Keep the key short and recognizable (typically the host name or your handle).
-2. **Tell users to add it manually.** Users can paste your `repository.json` URL into the "Additional Repositories" section of EmoTracker's settings — no PR needed.
-
-## `repository.json`
-
-The actual list of packs in a single repository. This is the **only file you must host** to publish packs. Parsed in `PackageRepository.cs:MWebClient_DownloadDataCompleted`.
-
-### Schema
-
-```jsonc
-{
-  "name": "<repository display name>",
-  "packages": [
-    {
-      "name":                 "<pack display name>",       // required
-      "author":               "<author>",                  // optional, defaults to "Unknown"
-      "game_name":            "<key from supported_games>",
-      "version":              "1.0.7.14",                  // required, System.Version format
-      "required_app_version": "2.3.8.8",                   // optional, System.Version format
-      "uid":                  "unique_pack_identifier",    // required
-      "link":                 "https://.../pack.zip",      // required
-      "documentation_url":    "https://...",               // optional
-      "flags": [ "map", "pins", "chathud", "autotracker" ],
-      "variants": [
-        {
-          "name":  "Item Tracker",
-          "flags": [ "chathud", "autotracker" ]
-        },
-        {
-          "name":  "Standard Map Tracker",
-          "flags": [ "map", "pins", "chathud", "autotracker" ]
-        }
-      ]
-    }
-  ]
-}
-```
-
-### Field notes
-
-- **`name`** (root) — Display name of the repository in the UI. Falls back to the display name from `package_repositories.json` if omitted.
-- **`packages`** — Array of pack entries. The client iterates them in order.
-- **`name`** (entry) — Pack display name. **Required**; entries without one are silently skipped.
-- **`author`** — Defaults to `"Unknown"` if omitted.
-- **`game_name`** — Should match a top-level key in `supported_games.json`. The client doesn't fail if it doesn't match, but the pack will be unable to associate with a known game.
-- **`version`** — Parsed with `System.Version.TryParse`, so it must be of the form `Major.Minor[.Build[.Revision]]`. **The entry is skipped entirely if this is missing or invalid** — this is the most common reason a pack fails to appear in the UI.
-- **`required_app_version`** — Same format. If the user's installed EmoTracker is older than this, the pack is shown with status `AppUpdateRequired` and cannot be installed until they update.
-- **`uid`** — Unique identifier for the pack. **Required**, and used as the local filename when installed (`<uid>.zip` inside the pack install directory). Must be unique across all repositories the user has loaded — collisions will cause one pack to overwrite the other on install.
-- **`link`** — Direct download URL for the pack `.zip`. **Required**, must point at a real zip the client can fetch.
-- **`documentation_url`** — Optional link surfaced in the UI for users who want to read pack documentation.
-- **`flags`** — Array of capability strings. Recognized values (case-insensitive, from the `PackageFlags` enum):
-  - `Map` — pack provides a map tracker
-  - `Pins` — pack supports map pins
-  - `ChatHUD` — pack supports the chat HUD overlay
-  - `AutoTracker` — pack includes an autotracker script
-  - `Unsafe` — pack does things the user should be warned about
-  - `Official`, `Featured` — **privileged flags**. They are stripped unless the pack's `link` URL contains the configured `service_base_url`. You cannot mark your own pack as `Official` or `Featured` from a third-party host — only packs hosted on the official service can carry those flags.
-- **`variants`** — Optional list of pre-configured variants the pack ships. Each variant has its own `name` and `flags` (with the same privilege rules). Variants appear as selectable options after install.
-
-### Minimum valid entry
-
-```json
-{
-  "name": "packages",
+  "name": "My Tracker Packs",
   "packages": [
     {
       "name": "My Cool Pack",
       "game_name": "A Link to the Past Randomizer",
       "version": "1.0.0",
-      "uid": "my_cool_pack_authorname",
+      "uid": "alttpr_my_cool_pack_yourname",
       "link": "https://example.com/packs/my_cool_pack.zip"
     }
   ]
 }
 ```
 
-### Common pitfalls
+That's enough to make a pack appear in EmoTracker. Everything below is optional.
 
-- **Pack doesn't appear in the UI:** check that `version` parses as a `System.Version`. `"1.0"` is fine; `"v1.0"` is not.
-- **Two packs collide on install:** their `uid` values match. Pick a unique `uid` (typical convention: `<game>_<feature>_<author>`).
-- **`Official` / `Featured` badges don't show:** expected from third-party hosts. They are reserved for the official service URL.
-- **Autotracker can't read memory:** the relevant region isn't covered by the `memory_range_whitelist` in `supported_games.json` for that game. The whitelist is enforced by the client, not the pack.
+### Full pack entry
 
-## Setting up a new package repository
+```jsonc
+{
+  "name":                 "<pack display name>",       // required
+  "author":               "<author>",                  // optional, defaults to "Unknown"
+  "game_name":            "<key from supported_games>",
+  "version":              "1.0.7.14",                  // required, System.Version format
+  "required_app_version": "2.3.8.8",                   // optional, System.Version format
+  "uid":                  "unique_pack_identifier",    // required
+  "link":                 "https://.../pack.zip",      // required
+  "documentation_url":    "https://...",               // optional
+  "flags": [ "map", "pins", "chathud", "autotracker" ],
+  "variants": [
+    {
+      "name":  "Item Tracker",
+      "flags": [ "chathud", "autotracker" ]
+    },
+    {
+      "name":  "Standard Map Tracker",
+      "flags": [ "map", "pins", "chathud", "autotracker" ]
+    }
+  ]
+}
+```
 
-### 1. Build your pack zip
+### Field notes
 
-Author your pack as usual and produce a `.zip`. Note its intended `uid` — this is the identity the client will use forever, so pick something specific and namespaced (e.g., `alttpr_keysanity_yourname`, not `tracker`).
+- **`name`** (root) — Display name of your repository, shown as a section header in the Package Manager.
+- **`packages`** — Array of pack entries.
+- **`name`** (entry) — Pack display name. **Required** — entries without one are silently dropped.
+- **`author`** — Defaults to `"Unknown"` if omitted.
+- **`game_name`** — Should match a top-level key in [`supported_games.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/service/supported_games.json). If your game isn't there, see [Adding a new game](Service-Backend-Reference#adding-a-new-game).
+- **`version`** — Parsed with `System.Version.TryParse`, so it must look like `Major.Minor[.Build[.Revision]]` (e.g. `1.0`, `1.0.7.14`). **The entry is dropped entirely if this is missing or invalid** — this is the most common reason a new pack fails to appear.
+- **`required_app_version`** — Same format. If the user's installed EmoTracker is older than this, the Package Manager shows the pack but blocks installation until they update.
+- **`uid`** — Unique pack identifier. **Required**, used as the local install filename (`<uid>.zip`). Must be unique across all repositories the user has loaded.
+- **`link`** — Direct download URL for the pack `.zip`. **Required**.
+- **`documentation_url`** — Optional link surfaced in the UI for users who want to read pack docs.
+- **`flags`** — Array of capability strings (case-insensitive). Recognized values:
+  - `Map` — pack provides a map tracker
+  - `Pins` — pack supports map pins
+  - `ChatHUD` — pack supports the chat HUD overlay
+  - `AutoTracker` — pack includes an autotracker script
+  - `Unsafe` — pack does things the user should be warned about
+  - `Official`, `Featured` — **privileged**, see below
+- **`variants`** — Optional list of pre-configured variants the pack ships with. Each variant has its own `name` and `flags`.
 
-### 2. Decide where to host
+> **About `Official` and `Featured`:** These flags are stripped by the client unless the pack's `link` URL contains the configured `service_base_url`. You can't mark your own third-party pack as Official or Featured — those badges are reserved for packs hosted on the community service.
 
-Any HTTPS host that can serve a JSON file and a zip will work. Common choices:
+## Step 3: Choose where to host
 
-- **GitHub Pages** — create a repo, enable Pages, commit `repository.json` and your `.zip` files. Many existing community repositories use this pattern (see entries in `package_repositories.json`).
-- **Raw GitHub URLs** — point `link` and the entry in `package_repositories.json` at `https://raw.githubusercontent.com/<user>/<repo>/<branch>/repository.json`.
-- **Your own web server** — serve the files statically over HTTPS.
+Pick a static HTTPS host and upload `repository.json` plus your `.zip` files (or host the zips elsewhere — `link` can point anywhere). Common options:
 
-The client uses standard HTTPS GETs and respects no-cache headers, so any static host is fine.
+| Option | When to pick it |
+|---|---|
+| **GitHub Pages** | You already use GitHub and want a clean URL like `https://yourname.github.io/your-repo/repository.json`. Most community repositories use this. |
+| **Raw GitHub** | You don't want to enable Pages — `https://raw.githubusercontent.com/<user>/<repo>/<branch>/repository.json` works just as well. |
+| **Your own server** | You already host a static site and want to keep everything in one place. |
 
-### 3. Write your `repository.json`
+The client uses standard HTTPS GETs and bypasses caches, so any reachable static host is fine.
 
-Use the schema above. Start with the **minimum valid entry** and add fields as needed. Make sure:
+## Step 4: Test your repository locally
 
-- `version` is a valid `System.Version` string.
-- `uid` is unique and stable.
-- `link` points at a real, downloadable `.zip`.
-- `game_name` matches a key from [`supported_games.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/service/supported_games.json). If your game isn't listed there, open a PR adding it.
+Before sharing it, verify the repository loads correctly in your own EmoTracker install:
 
-### 4. Test it locally before publishing
+1. Open EmoTracker's settings.
+2. Find the **Additional Repositories** section.
+3. Paste the URL to your `repository.json`.
+4. Reload the package list from the Package Manager.
 
-In EmoTracker's settings, add your `repository.json` URL as an **Additional Repository**. Reload the package list. Your pack should appear in the Package Manager with the correct name, author, version, and game association.
+Your repository should appear with its display name and your pack should be listable, installable, and (after install) loadable. If anything is missing, walk through this checklist:
 
-If it doesn't appear, the most likely causes are:
+| Symptom | Likely cause |
+|---|---|
+| Repository doesn't appear at all | URL is wrong, returns 404, or the host is serving HTML instead of JSON. Open the URL in a browser to confirm you see raw JSON. |
+| Repository loads but a pack is missing | The pack entry is missing one of the required fields (`name`, `uid`, `link`) or `version` isn't a valid `System.Version` (`v1.0` → no, `1.0` → yes). |
+| Pack appears but install fails | `link` points at a missing or non-zip file, or the host is rate-limiting downloads. |
+| Pack installs but can't read game memory (autotracker) | The relevant region isn't covered by `memory_watch_config.memory_range_whitelist` for that game in `supported_games.json`. This is enforced client-side and is the responsibility of the service, not your pack — see [Service Backend Reference → `supported_games.json`](Service-Backend-Reference#supported_gamesjson). |
+| Two packs collide on install | Their `uid` values match. Pick a unique `uid`. |
+| `Official` / `Featured` badges don't show | Expected — these are reserved for the official service URL. |
 
-- The `version` field can't be parsed.
-- One of the required fields (`name`, `uid`, `link`) is missing.
-- The URL is unreachable or returning non-JSON.
+Once everything works in your own client, you can share the URL and users can add it as an Additional Repository themselves with no further setup required.
 
-### 5. (Optional) Submit to the community list
+## Step 5: (Optional) Submit to the community list
 
-Once everything works, open a PR against [`EmoTracker-Service/service/package_repositories.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/service/package_repositories.json) adding your repository. This makes it available to all EmoTracker users by default without requiring them to paste a URL.
+If you want your repository to appear in **every** EmoTracker install by default — without users needing to paste a URL — submit it to the community-curated list.
 
-## Reference: client behavior summary
+1. Fork [`EmoTracker-Community/EmoTracker-Service`](https://github.com/EmoTracker-Community/EmoTracker-Service).
+2. Edit [`service/package_repositories.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/service/package_repositories.json).
+3. Add a new key/value pair: a short, recognizable display name → the URL of your `repository.json`. Example:
+   ```json
+   "yourname.github.io": "https://yourname.github.io/your-repo/repository.json"
+   ```
+4. Open a PR. Once it's merged, every EmoTracker client picks up the new repository on its next startup.
 
-| File                          | Loaded from                                | Cache policy        | Failure mode                                  |
-|-------------------------------|--------------------------------------------|---------------------|-----------------------------------------------|
-| `supported_games.json`        | `<service_base_url>supported_games.json`   | `NoCacheNoStore`    | Game silently dropped on per-entry exception  |
-| `package_repositories.json`   | `<service_base_url>package_repositories.json` | `NoCacheNoStore` | `CommunityRepositoryListError = true`         |
-| `repository.json`             | URL from `package_repositories.json` or user's additional list | `NoCacheNoStore` | Repository marked `DownloadStatus.Error`      |
-| Pack `.zip`                   | `link` field of a `repository.json` entry  | `BypassCache`       | Repository entry marked `DownloadError`       |
+You can read more about how this list is consumed in [Service Backend Reference → `package_repositories.json`](Service-Backend-Reference#package_repositoriesjson).
 
-The `service_base_url` is configurable in the user's `ApplicationSettings`; everything in this document assumes the default value pointing at the community service.
+## See also
 
-## Status of `application_version.json`
-
-The legacy WPF EmoTracker also consumed an `application_version.json` file at the service root for self-update. **This file is no longer read by the `avalonia` branch** — application self-update was removed in favor of distributing builds via GitHub releases. The file still exists in the service repo for compatibility with older WPF builds, but new repository hosts can ignore it entirely.
+- **[Service Backend Reference](Service-Backend-Reference)** — full reference for the EmoTracker service backend, including `supported_games.json`, `package_repositories.json`, and how the client loads each file.
