@@ -15,8 +15,6 @@ The default color scheme uses six main colors:
 | 🔴 **Red** | **Inaccessible.** Cannot be reached at all with your current items. |
 | ⚫ **Grey** | **Cleared.** You've already collected everything here. |
 
-> The default color scheme also reserves a few additional minor colors for internal/legacy states — these have their own keys in the override file (see below) but you'll rarely see them in everyday play.
-
 ## Customizing the colors
 
 Color overrides are stored in a single JSON file called `application_colors.json`, which you create yourself in EmoTracker's **user data directory**.
