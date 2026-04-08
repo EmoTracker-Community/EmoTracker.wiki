@@ -1,10 +1,10 @@
-# ItemTypesAndMouseControls
+# Item Types And Mouse Controls
 
 Most of EmoTracker's main window is taken up by **items**: the icons you click to mark which abilities, weapons, dungeon prizes, and pickups you've collected on your run. Different items behave differently when you click them — a sword has multiple "levels" you can cycle through, a bottle is a counter, a heart container is a simple on/off, and so on.
 
 This page describes every kind of item a pack can show, and what the **left** and **right** mouse buttons do for each one. Examples are drawn from the official ALttPR pack so you can match what's described here to icons you've actually seen on the tracker.
 
-## TheBasics
+## The Basics
 
 Almost everything in the items grid follows two rules:
 
@@ -15,7 +15,7 @@ A few item types swap or override that — those are called out below. Some pack
 
 > Items are defined by the pack you have loaded, so the exact set on screen depends on the pack. The pack also chooses each item's **type**, its starting state, and (for things like consumables) its min/max values.
 
-## ItemTypes
+## Item Types
 
 ### Toggle
 
@@ -66,7 +66,7 @@ If the pack sets the item's "swap actions" option, left and right are swapped �
 - **Palace of Darkness Small Key** — most dungeon small keys are Consumables; PoD has a max of 6
 - **GT Required Crystals** / **Ganon Required Crystals** — both use **swap actions**, so they start at 7 and you left-click to count *down* as you confirm crystals are required for entry / kill
 
-### ProgressiveToggle
+### Progressive Toggle
 
 A hybrid of **Progressive** and **Toggle**: it has multiple stages *and* an on/off state. Useful for items where you want to track both "which version do I have?" and "is it currently equipped/usable?" in a single icon.
 
@@ -82,7 +82,7 @@ If the pack sets the item's "swap actions" option, left and right are swapped.
 - **Mushroom** — toggle whether it's in your inventory, then advance the stage to mark it as "given to the witch"
 - **Bombos / Ether / Quake** — the medallions cycle right-click through "no dungeon assigned" → "Misery Mire" → "Turtle Rock" → "both", letting you record the medallion check result without it taking three slots
 
-### CompositeToggle
+### Composite Toggle
 
 A single icon that represents **two underlying Toggle items** at once. The icon shown changes based on which combination of the two is active. Often used for things like a "boots + gloves" combo slot, where the icon morphs to show whichever pair you currently have.
 
@@ -94,7 +94,7 @@ A single icon that represents **two underlying Toggle items** at once. The icon 
 **Examples in the official ALttPR pack:**
 - **Boomerangs** — one slot backed by the separate Blue Boomerang and Red Boomerang Toggles. Left-click flips the blue one, right-click flips the red one, and the icon shows whichever combination of the two you currently have.
 
-### BadgedToggle
+### Badged Toggle
 
 A Toggle with an extra "badge" overlay you can flip independently. The base icon behaves like its underlying item; the badge is a separate active/inactive flag (often used to mark something like "found" vs "used", or "have it" vs "have a duplicate").
 
@@ -103,9 +103,9 @@ A Toggle with an extra "badge" overlay you can flip independently. The base icon
 | Left click | Same behavior as the underlying base item |
 | Right click | Toggle the **badge** on/off |
 
-The default ALttPR pack does not use BadgedToggles — you'll see them mostly in packs that need to track an extra flag on top of an existing item.
+The default ALttPR pack does not use Badged Toggles — you'll see them mostly in packs that need to track an extra flag on top of an existing item.
 
-### SectionChestsProxy
+### Section Chests Proxy
 
 Some packs put a **chest counter** in the items grid that mirrors a location's remaining unchecked chests. It's the small numeric icon you sometimes see attached to a dungeon row alongside its prize.
 
@@ -116,25 +116,25 @@ Some packs put a **chest counter** in the items grid that mirrors a location's r
 
 These are typically defined per-location rather than as standalone items, so they appear inline with dungeon rows on map-tracker layouts rather than in the main items grid.
 
-## QuickReference
+## Quick Reference
 
 | Item type | Left click | Right click |
 |---|---|---|
 | **Toggle** | Activate (or toggle if looping) | Deactivate (or toggle if looping) |
 | **Progressive** | Next stage | Previous stage |
 | **Consumable** | Increment count | Decrement count |
-| **ProgressiveToggle** | Toggle on/off | Advance stage |
-| **CompositeToggle** | Toggle item A | Toggle item B |
-| **BadgedToggle** | Same as base item | Toggle badge |
-| **SectionChestsProxy** | Decrement chest count | Increment chest count |
+| **Progressive Toggle** | Toggle on/off | Advance stage |
+| **Composite Toggle** | Toggle item A | Toggle item B |
+| **Badged Toggle** | Same as base item | Toggle badge |
+| **Section Chests Proxy** | Decrement chest count | Increment chest count |
 
-> The "swap actions" option (when a pack sets it on a Consumable or ProgressiveToggle) reverses left and right for that item only.
+> The "swap actions" option (when a pack sets it on a Consumable or Progressive Toggle) reverses left and right for that item only.
 
-## ANoteOnPackSpecificBehavior
+## A Note On Pack Specific Behavior
 
 Pack authors can attach Lua scripts to items, which means a pack is free to add extra behavior on top of the defaults above — for example, a left click might also tick a related counter, or a special modifier might cycle through dungeon prizes. If an item on your screen does something this page doesn't describe, that's almost certainly the pack's own scripting at work. The best place to find those details is the pack's own documentation, accessible from EmoTracker via `F1` while the pack is loaded.
 
-## SeeAlso
+## See Also
 
 - [Keyboard Shortcuts](Keyboard-Shortcuts) — including `F1` to open the active pack's documentation
 - [Map Location Colors](Map-Location-Colors) — what the colors on the map mean
