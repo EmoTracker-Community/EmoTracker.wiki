@@ -1,6 +1,6 @@
 **[Home](Home)**
 
-### For Users
+## For Users
 - [Autotracking](Autotracking)
 - [Installing and Loading Packages](Installing-And-Loading-Packages)
 - [Item Types and Mouse Controls](Item-Types)
@@ -9,8 +9,15 @@
 - [Map Locations](Map-Locations)
 - [Saving and Loading](Saving-and-Loading)
 
-### For Developers
+## For Developers
+
+<details open>
+<summary><b>The Basics</b></summary>
+
 - [Developer Setup](Developer-Setup)
+- [Image Filters](Authoring-Image-Filters)
+
+</details>
 
 <details>
 <summary><b>Authoring Items</b></summary>
@@ -76,6 +83,10 @@
 
 </details>
 
-- [Image Filters](Authoring-Image-Filters)
+<details>
+<summary><b>Hosting Packages</b></summary>
+
 - [Hosting a Package Repository](Hosting-a-Package-Repository)
 - [Service Backend Reference](Service-Backend-Reference)
+
+</details>
