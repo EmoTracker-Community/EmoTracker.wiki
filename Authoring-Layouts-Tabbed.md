@@ -6,7 +6,7 @@ A **tabbed** panel displays multiple sub-layouts behind a row of clickable tabs.
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/TabPanel.cs`. Matches the `tabbed` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/TabPanel.cs`. Matches the `tabbed` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -97,4 +97,4 @@ The third tab embeds another layout via [Layout Reference](Authoring-Layouts-Lay
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Layout Reference](Authoring-Layouts-LayoutReference) — embed a separately-defined layout as a tab's content
 - [Authoring — Image Filters](Authoring-Image-Filters) — the spec used by `icon_image_spec`
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

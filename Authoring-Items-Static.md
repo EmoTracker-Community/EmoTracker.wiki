@@ -10,7 +10,7 @@ A **static** item is a non-interactive icon that provides codes to the pack's lo
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/StaticItem.cs`. Matches the `static` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/StaticItem.cs`. Matches the `static` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -69,4 +69,4 @@ A purely decorative static item with no codes still serves a purpose: it occupie
 - [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods`
 - [Authoring Items — Blank](Authoring-Items-Blank) — for a purely empty placeholder with no codes
 - [Item Types And Mouse Controls → Static](Item-Types#static) — user-facing behavior
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

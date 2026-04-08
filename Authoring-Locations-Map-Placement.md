@@ -125,4 +125,4 @@ This places Eastern Palace at `(1850, 380)` on the `lightworld` map at the defau
 - [Authoring Locations — Visibility → Visibility on map locations](Authoring-Locations-Visibility#visibility-on-map-locations) — full description of the per-placement visibility rule fields
 - [Authoring Locations — Hosted Items](Authoring-Locations-Hosted-Items) — hosted items show as badges on map placements
 - [Map Locations](Map-Locations) — user-facing view of how players interact with map placements
-- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — authoritative JSON schema
+- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — authoritative JSON schema

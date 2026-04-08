@@ -63,7 +63,7 @@ Unlike items and locations files (which are arrays), a layouts file is a **JSON 
 
 Each value is a single root layout element. The element can be any type — typically a [Container](Authoring-Layouts-Container) or one of the panel types ([Array](Authoring-Layouts-Array), [Dock](Authoring-Layouts-Dock), [Canvas](Authoring-Layouts-Canvas), etc.) — and that root element's children form the rest of the tree.
 
-> The canonical schema is published in [`EmoTracker-Service/schema/layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json). Wire it up in VS Code via [Developer Setup → Configuring JSON schema validation](Developer-Setup#configuring-json-schema-validation-in-vs-code) so you get autocomplete for every element type and field as you author.
+> The canonical schema is published in [`EmoTracker-Service/sdk/schema/layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json). Wire it up in VS Code via [Developer Setup → Configuring JSON schema validation](Developer-Setup#configuring-json-schema-validation-in-vs-code) so you get autocomplete for every element type and field as you author.
 
 ## Fields every layout element shares
 
@@ -169,4 +169,4 @@ Pick the sub-page for the element you're authoring. Each sub-page documents its 
 - [Authoring Items](Authoring-Items) — items the layout displays
 - [Authoring Locations](Authoring-Locations) — locations the map elements pull from
 - [Image Filters](Authoring-Image-Filters) — the `image_filter` spec used by `image` and `button_popup`
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — the authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — the authoritative JSON schema

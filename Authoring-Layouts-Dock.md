@@ -6,7 +6,7 @@ A **dock** panel positions its children by **pinning each one to an edge** — l
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/DockPanel.cs`. Matches the `dock` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/DockPanel.cs`. Matches the `dock` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -101,4 +101,4 @@ If the user has the **Swap Left/Right** EmoTracker option enabled, the runtime a
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Container](Authoring-Layouts-Container) — typically used to wrap each docked child for sizing/styling
 - [Authoring Layouts — Array](Authoring-Layouts-Array) — for non-docked horizontal/vertical layouts
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

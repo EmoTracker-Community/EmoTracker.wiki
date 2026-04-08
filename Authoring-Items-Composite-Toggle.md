@@ -8,7 +8,7 @@ The canonical example is the ALttPR Boomerangs slot — one icon that shows the 
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/CompositeToggleItem.cs`. Matches the `composite_toggle` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/CompositeToggleItem.cs`. Matches the `composite_toggle` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 ### Top-level fields
 
@@ -99,4 +99,4 @@ After loading, players see a single Boomerangs slot; the icon reflects whichever
 - [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods`
 - [Authoring Items — Toggle](Authoring-Items-Toggle) — the simple toggle type used as the building block
 - [Item Types And Mouse Controls → Composite Toggle](Item-Types#composite-toggle) — user-facing click behavior
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

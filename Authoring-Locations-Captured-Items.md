@@ -184,4 +184,4 @@ Tracker:AddLocations("locations/overworld.json")
 - [Authoring Locations — Accessibility Logic → Inspect](Authoring-Locations-Accessibility-Logic#inspect--rule-) — the modifier captures interact with
 - [Authoring Items](Authoring-Items) — the items system that captured items reference
 - [Map Locations → Capturable item slots](Map-Locations#capturable-item-slots) — user-facing view
-- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — authoritative JSON schema
+- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — authoritative JSON schema

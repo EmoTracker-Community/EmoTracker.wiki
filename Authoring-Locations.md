@@ -66,7 +66,7 @@ A locations file is a **JSON array of location objects**, with no wrapping objec
 
 Each location requires at minimum a `name`. Everything else — sections, children, map placements, access rules, color — is optional.
 
-> The canonical schema is published in [`EmoTracker-Service/schema/locations.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json). Wire it up in VS Code via [Developer Setup → Configuring JSON schema validation](Developer-Setup#configuring-json-schema-validation-in-vs-code) so you get autocomplete and inline validation while authoring.
+> The canonical schema is published in [`EmoTracker-Service/sdk/schema/locations.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json). Wire it up in VS Code via [Developer Setup → Configuring JSON schema validation](Developer-Setup#configuring-json-schema-validation-in-vs-code) so you get autocomplete and inline validation while authoring.
 
 ## Per-location fields
 
@@ -211,4 +211,4 @@ The deeper topics each get their own page so this one stays scannable:
 - [Authoring Items](Authoring-Items) — the items system that locations cross-reference
 - [Map Locations](Map-Locations) — the user-facing view of what authored locations look like
 - [Map Location Colors](Map-Location-Colors) — what the map square colors mean to players
-- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — the authoritative JSON schema
+- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — the authoritative JSON schema

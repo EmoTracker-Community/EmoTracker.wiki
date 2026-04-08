@@ -8,7 +8,7 @@ The same parser handles three closely related types: `container`, the legacy `gr
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/Container.cs`. Matches the `container` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/Container.cs`. Matches the `container` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -99,4 +99,4 @@ When the parent area resizes, the inner item grid scales up or down to fill it i
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Array](Authoring-Layouts-Array) — for a stacking-but-not-overlapping list
 - [Authoring Layouts — Canvas](Authoring-Layouts-Canvas) — for free-form positioning of overlapping children
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

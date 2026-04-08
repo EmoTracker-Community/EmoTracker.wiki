@@ -6,7 +6,7 @@ A **toggle** item is a single icon with two states: **on** (active) and **off** 
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/ToggleItem.cs`. Matches the `toggle` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/ToggleItem.cs`. Matches the `toggle` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -81,4 +81,4 @@ A looping toggle is useful when the item is something you regularly flip on and 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
 - [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Item Types And Mouse Controls → Toggle](Item-Types#toggle) — user-facing click behavior
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

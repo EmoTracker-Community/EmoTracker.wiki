@@ -13,7 +13,7 @@ The ALttPR bow is a good example: you advance stages to mark that you've upgrade
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/ProgressiveToggleItem.cs`. Matches the `progressive_toggle` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/ProgressiveToggleItem.cs`. Matches the `progressive_toggle` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 ### Top-level fields
 
@@ -117,4 +117,4 @@ The ALttPR medallion trackers use a progressive toggle where each stage represen
 - [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Authoring Items — Progressive](Authoring-Items-Progressive) — if you don't need the on/off dimension
 - [Item Types And Mouse Controls → Progressive Toggle](Item-Types#progressive-toggle) — user-facing click behavior
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

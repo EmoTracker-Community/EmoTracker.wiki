@@ -22,14 +22,14 @@ This page is the starting point for anyone who wants to **build a pack**, contri
 
 ## Configuring JSON schema validation in VS Code
 
-EmoTracker publishes JSON schemas for the three main pack file types in the [`EmoTracker-Service/schema`](https://github.com/EmoTracker-Community/EmoTracker-Service/tree/main/schema) directory:
+EmoTracker publishes JSON schemas for the three main pack file types in the [`EmoTracker-Service/sdk/schema`](https://github.com/EmoTracker-Community/EmoTracker-Service/tree/main/sdk/schema) directory:
 
 | Schema file | What it validates |
 |---|---|
-| [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) | Arrays of items (see [Authoring Items](Authoring-Items)) |
-| [`locations.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) | Arrays of locations and their sections |
-| [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) | The tracker layout tree |
-| [`all.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/all.json) | Aggregate schema — matches any of the above |
+| [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) | Arrays of items (see [Authoring Items](Authoring-Items)) |
+| [`locations.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) | Arrays of locations and their sections |
+| [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) | The tracker layout tree |
+| [`all.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/all.json) | Aggregate schema — matches any of the above |
 
 Wiring these up in VS Code gives you **autocomplete**, **inline validation** of required fields, and **hover documentation** for every property — which is a huge quality-of-life upgrade when authoring packs.
 
@@ -45,21 +45,21 @@ In the root of your pack repository, create `.vscode/settings.json` and map the 
         "items.json",
         "items/**/*.json"
       ],
-      "url": "https://raw.githubusercontent.com/EmoTracker-Community/EmoTracker-Service/main/schema/items.json"
+      "url": "https://raw.githubusercontent.com/EmoTracker-Community/EmoTracker-Service/main/sdk/schema/items.json"
     },
     {
       "fileMatch": [
         "locations.json",
         "locations/**/*.json"
       ],
-      "url": "https://raw.githubusercontent.com/EmoTracker-Community/EmoTracker-Service/main/schema/locations.json"
+      "url": "https://raw.githubusercontent.com/EmoTracker-Community/EmoTracker-Service/main/sdk/schema/locations.json"
     },
     {
       "fileMatch": [
         "layouts.json",
         "layouts/**/*.json"
       ],
-      "url": "https://raw.githubusercontent.com/EmoTracker-Community/EmoTracker-Service/main/schema/layouts.json"
+      "url": "https://raw.githubusercontent.com/EmoTracker-Community/EmoTracker-Service/main/sdk/schema/layouts.json"
     }
   ]
 }
@@ -77,7 +77,7 @@ If you want to test changes against a modified local copy of a schema, replace t
 
 ```json
 {
-  "$schema": "../../EmoTracker-Service/schema/items.json"
+  "$schema": "../../EmoTracker-Service/sdk/schema/items.json"
 }
 ```
 

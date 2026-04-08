@@ -6,7 +6,7 @@ A **recent pinned locations** element displays the user's recently-pinned [locat
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/RecentPinnedLocations.cs`. Inherits from `ArrayPanel`. Matches the `recentpins` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json). The legacy alias `recent_pins` is also accepted.
+Parsed in `EmoTracker.Data/Layout/RecentPinnedLocations.cs`. Inherits from `ArrayPanel`. Matches the `recentpins` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json). The legacy alias `recent_pins` is also accepted.
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -79,4 +79,4 @@ Pair with a [Scroll](Authoring-Layouts-Scroll) parent when the pinned-list displ
 - [Authoring Layouts — Last Cleared Location](Authoring-Layouts-LastClearedLocation) — for showing the most recently cleared location instead of pinned ones
 - [Authoring Locations](Authoring-Locations) — the location data this element displays
 - [Map Locations](Map-Locations) — user-facing description of pinned locations
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

@@ -6,7 +6,7 @@ A **progressive** item shows a single icon that cycles through multiple **stages
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/ProgressiveItem.cs`. Matches the `progressive` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/ProgressiveItem.cs`. Matches the `progressive` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 ### Top-level fields
 
@@ -145,4 +145,4 @@ Bottles in the official ALttPR pack use a progressive with a different image per
 - [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Item Types And Mouse Controls → Progressive](Item-Types#progressive) — user-facing click behavior
 - [Authoring Items — Progressive Toggle](Authoring-Items-Progressive-Toggle) — for items that also need an independent on/off state
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

@@ -6,7 +6,7 @@ A **section chests proxy** is a specialized item that mirrors the **unchecked ch
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/SectionChestsProxyItem.cs`. Matches the `sectionchests` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/SectionChestsProxyItem.cs`. Matches the `sectionchests` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -83,5 +83,5 @@ Placed in the items grid next to the dungeon's prize icon, this lets the player 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
 - [Authoring Items — Consumable](Authoring-Items-Consumable) — for a plain numeric counter that isn't tied to a location
 - [Item Types And Mouse Controls → Section Chests Proxy](Item-Types#section-chests-proxy) — user-facing click behavior
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
-- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — location + section format this proxy references
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema
+- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — location + section format this proxy references

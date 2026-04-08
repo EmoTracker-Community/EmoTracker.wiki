@@ -6,7 +6,7 @@ A **button popup** is a clickable button in your layout that, when clicked, disp
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/ButtonPopup.cs`. Matches the `button_popup` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/ButtonPopup.cs`. Matches the `button_popup` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -121,4 +121,4 @@ Tracker:AddLayouts("layouts/tracker.json")
 - [Authoring Layouts — Layout Reference](Authoring-Layouts-LayoutReference) — for embedding rather than popping up
 - [Authoring Layouts — Group](Authoring-Layouts-Group) — common host for header buttons
 - [Authoring — Image Filters](Authoring-Image-Filters) — the spec used by `image_filter`
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

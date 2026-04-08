@@ -6,7 +6,7 @@ A **canvas** is a layout element that lets you position children at **absolute c
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/CanvasPanel.cs`. Matches the `canvas` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/CanvasPanel.cs`. Matches the `canvas` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -98,4 +98,4 @@ The foreground image is drawn on top because its `canvas_depth` is higher.
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Container](Authoring-Layouts-Container) — for stacking children at the same position without absolute coordinates
 - [Authoring Layouts — Dock](Authoring-Layouts-Dock) — for edge-pinned arrangements
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

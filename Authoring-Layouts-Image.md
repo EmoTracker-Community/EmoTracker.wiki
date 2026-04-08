@@ -6,7 +6,7 @@ An **image** layout element displays a static pack-bundled image, optionally pro
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/Image.cs`. Matches the `image` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/Image.cs`. Matches the `image` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -80,4 +80,4 @@ This loads `background.png` and applies a desaturate-and-darken filter at parse 
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring — Image Filters](Authoring-Image-Filters) — full syntax and built-in filters
 - [Authoring Layouts — Button Popup](Authoring-Layouts-ButtonPopup) — for clickable image elements
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

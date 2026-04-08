@@ -6,7 +6,7 @@ A **scroll** panel is a [Container](Authoring-Layouts-Container) that adds scrol
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/ScrollPanel.cs`. Inherits from `Container`. Matches the `scroll` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/ScrollPanel.cs`. Inherits from `Container`. Matches the `scroll` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -82,4 +82,4 @@ The opposite axis can be unbounded — for example, a vertically-scrolling panel
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Container](Authoring-Layouts-Container) — the base class
 - [Authoring Layouts — Recent Pinned Locations](Authoring-Layouts-RecentPins) — common scrollable content
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

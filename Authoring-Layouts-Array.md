@@ -6,7 +6,7 @@ An **array** lays out a list of children in either a horizontal row or a vertica
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/ArrayPanel.cs`. Matches the `array` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/ArrayPanel.cs`. Matches the `array` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -88,4 +88,4 @@ For fixed-grid arrangements (always N columns × M rows of identical items), pre
 - [Authoring Layouts — Item Grid](Authoring-Layouts-ItemGrid) — for fixed N×M grids of identical items
 - [Authoring Layouts — Dock](Authoring-Layouts-Dock) — for edge-pinned children
 - [Authoring Layouts — Canvas](Authoring-Layouts-Canvas) — for absolute positioning
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

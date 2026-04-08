@@ -8,7 +8,7 @@ Use cases: marking an item as "found but already used", flagging a duplicate, or
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/ToggleBadgedItem.cs`. Matches the `toggle_badged` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/ToggleBadgedItem.cs`. Matches the `toggle_badged` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -85,4 +85,4 @@ Because the badge is applied **after** whatever image the base item is currently
 - [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Authoring Items — Toggle](Authoring-Items-Toggle) — the plain toggle type that a badge often wraps
 - [Item Types And Mouse Controls → Badged Toggle](Item-Types#badged-toggle) — user-facing click behavior
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

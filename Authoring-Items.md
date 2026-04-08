@@ -43,7 +43,7 @@ Every items file is a **JSON array of item objects**:
 
 Each object must specify at minimum a `name` and a `type`. Everything else depends on the type — see the [item type sub-pages](#item-types) below.
 
-> The canonical JSON schema for items files is published in [`EmoTracker-Service/schema/items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json). Wire it up in VS Code per [Developer Setup → Configuring JSON schema validation](Developer-Setup#configuring-json-schema-validation-in-vs-code) to get autocomplete and validation for every field described here.
+> The canonical JSON schema for items files is published in [`EmoTracker-Service/sdk/schema/items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json). Wire it up in VS Code per [Developer Setup → Configuring JSON schema validation](Developer-Setup#configuring-json-schema-validation-in-vs-code) to get autocomplete and validation for every field described here.
 
 ## Fields every item shares
 
@@ -110,4 +110,4 @@ Each type has its own left-click / right-click semantics. The [Item Types And Mo
 - [Authoring — Image Filters](Authoring-Image-Filters) — the `img_mods` / `disabled_img_mods` filter spec
 - [Item Types And Mouse Controls](Item-Types) — the user-facing overview of each type's behavior
 - [Hosting a Package Repository](Hosting-a-Package-Repository) — publishing your finished pack
-- [items.json JSON schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — the authoritative schema file
+- [items.json JSON schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — the authoritative schema file

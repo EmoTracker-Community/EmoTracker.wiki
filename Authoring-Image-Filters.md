@@ -216,4 +216,4 @@ This applies the pack's standard disabled look, *then* layers a padlock badge on
 
 - [Authoring Items](Authoring-Items) — the top-level items format; every `img_mods` field in an item definition uses this filter spec
 - [Authoring Items — Toggle](Authoring-Items-Toggle) / [Progressive](Authoring-Items-Progressive) / [Consumable](Authoring-Items-Consumable) / [Progressive Toggle](Authoring-Items-Progressive-Toggle) / [Composite Toggle](Authoring-Items-Composite-Toggle) / [Badged Toggle](Authoring-Items-Badged-Toggle) — per-type image fields that accept filters
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — the JSON schema that documents `img_mods` / `disabled_img_mods` on every item type
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — the JSON schema that documents `img_mods` / `disabled_img_mods` on every item type

@@ -6,7 +6,7 @@ An **item grid** is a regular grid of tracked items declared row-by-row, with sh
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/ItemGrid.cs`, which delegates to `EmoTracker.Data/Items/ItemGrid.cs:Load`. Matches the `itemgrid` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/ItemGrid.cs`, which delegates to `EmoTracker.Data/Items/ItemGrid.cs:Load`. Matches the `itemgrid` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -96,4 +96,4 @@ If a row has fewer items than the others and you want it visually centered or pa
 - [Authoring Layouts — Item](Authoring-Layouts-Item) — a single item by itself
 - [Authoring Items](Authoring-Items) — how items are declared
 - [Authoring Items — Blank](Authoring-Items-Blank) — placeholder items used for grid spacing
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

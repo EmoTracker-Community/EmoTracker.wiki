@@ -69,4 +69,4 @@ Plus the standard base fields from [Authoring Layouts → Fields every layout el
 
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Group](Authoring-Layouts-Group) — for "labeled section" UI rather than free-floating text
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

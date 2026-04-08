@@ -6,7 +6,7 @@ A **consumable** is a counter — an icon paired with a number. Used for anythin
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/ConsumableItem.cs`. Matches the `consumable` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/ConsumableItem.cs`. Matches the `consumable` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -120,4 +120,4 @@ With `swap_actions: true`, left-clicking decrements (the natural "I confirmed on
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
 - [Authoring — Image Filters](Authoring-Image-Filters) — syntax and built-in filters for `img_mods` / `disabled_img_mods`
 - [Item Types And Mouse Controls → Consumable](Item-Types#consumable) — user-facing click behavior
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

@@ -210,4 +210,4 @@ The location's effective level is the **best** of these three: Green > Yellow > 
 - [Authoring Locations](Authoring-Locations) — top-level format and per-location/section fields
 - [Authoring Locations — Visibility](Authoring-Locations-Visibility) — same syntax, applied to whether a section appears at all
 - [Map Location Colors](Map-Location-Colors) — user-facing meaning of each accessibility level
-- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — authoritative JSON schema
+- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — authoritative JSON schema

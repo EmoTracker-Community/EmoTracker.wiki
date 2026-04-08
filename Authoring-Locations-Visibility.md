@@ -93,4 +93,4 @@ If a single condition needs to filter both the section *and* the map placement, 
 - [Authoring Locations — Accessibility Logic](Authoring-Locations-Accessibility-Logic) — the rule syntax visibility shares with access rules
 - [Authoring Locations — Map Placement](Authoring-Locations-Map-Placement) — full structure of `map_locations` entries
 - [Map Locations](Map-Locations) — user-facing description of how the visibility settings affect what players see
-- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — authoritative JSON schema
+- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — authoritative JSON schema

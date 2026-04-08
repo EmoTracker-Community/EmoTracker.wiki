@@ -6,7 +6,7 @@ A **layout reference** embeds an entire other layout (looked up by name) inside 
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/LayoutReference.cs`. Matches the `layout_reference` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) (the `type` value in JSON is `"layout"`).
+Parsed in `EmoTracker.Data/Layout/LayoutReference.cs`. Matches the `layout_reference` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) (the `type` value in JSON is `"layout"`).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -106,4 +106,4 @@ The standard pattern is to load reusable layouts (popups, panels, shared subtree
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Tabbed](Authoring-Layouts-Tabbed) — common consumer of layout references for tab content
 - [Authoring Layouts — Button Popup](Authoring-Layouts-ButtonPopup) — uses the same name-based lookup for popup content
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

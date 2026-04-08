@@ -6,7 +6,7 @@ A **map** layout element displays one or more of the pack's maps — the actual 
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/MapPanel.cs`. Matches the `map` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/MapPanel.cs`. Matches the `map` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -74,4 +74,4 @@ Plus the standard base fields from [Authoring Layouts → Fields every layout el
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Locations — Map Placement](Authoring-Locations-Map-Placement) — how locations are placed onto maps
 - [Map Locations](Map-Locations) — the user-facing view of map elements
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

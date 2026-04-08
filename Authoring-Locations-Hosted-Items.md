@@ -122,4 +122,4 @@ If you need to truly hide the hosted item from the section UI, the cleanest appr
 - [Authoring Items — Progressive Toggle](Authoring-Items-Progressive-Toggle) — the typical item type used as a hosted prize
 - [Authoring Items — Progressive](Authoring-Items-Progressive) — for prize cycles that don't need a separate "claimed" toggle
 - [Map Locations → Multiple sections in one location](Map-Locations#multiple-sections-in-one-location) — user-facing view of a section with a hosted item
-- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/locations.json) — authoritative JSON schema
+- [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — authoritative JSON schema

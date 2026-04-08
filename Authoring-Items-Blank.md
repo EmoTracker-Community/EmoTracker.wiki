@@ -6,7 +6,7 @@ A **blank** item is an empty, non-interactive grid slot. It takes up space in th
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Items/BlankItem.cs`. Matches the `blank` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json).
+Parsed in `EmoTracker.Data/Items/BlankItem.cs`. Matches the `blank` branch in [`items.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -53,4 +53,4 @@ These two items can then be referenced by name in your layout JSON to leave two 
 
 - [Authoring Items](Authoring-Items) — top-level items file format and base fields
 - [Authoring Items — Static](Authoring-Items-Static) — a non-interactive item that *does* provide codes
-- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/items.json) — authoritative JSON schema
+- [`items.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — authoritative JSON schema

@@ -64,4 +64,4 @@ If no location has been cleared yet (or the runtime resets `LastClearedLocation`
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Recent Pinned Locations](Authoring-Layouts-RecentPins) — for displaying the user's pinned list instead of the last cleared one
 - [Authoring Locations](Authoring-Locations) — how locations are declared
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

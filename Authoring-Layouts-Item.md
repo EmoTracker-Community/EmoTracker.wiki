@@ -6,7 +6,7 @@ An **item** layout element displays a single tracked item, looked up by its code
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/Item.cs`. Matches the `item` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/Item.cs`. Matches the `item` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -77,4 +77,4 @@ The element behaves exactly like the same item appearing in an [Item Grid](Autho
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Item Grid](Authoring-Layouts-ItemGrid) — for grids of multiple items
 - [Authoring Items](Authoring-Items) — how items are declared and what their click behaviors are
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema

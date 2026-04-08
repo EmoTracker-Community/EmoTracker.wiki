@@ -6,7 +6,7 @@ A **group** is a [Container](Authoring-Layouts-Container) with a labeled **heade
 
 ## JSON schema
 
-Parsed in `EmoTracker.Data/Layout/GroupBox.cs`. Inherits from `Container`. Matches the `group` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json).
+Parsed in `EmoTracker.Data/Layout/GroupBox.cs`. Inherits from `Container`. Matches the `group` branch in [`layouts.json`](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json).
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -83,4 +83,4 @@ The button sits in the right side of the header bar. Clicking it opens the `dung
 - [Authoring Layouts](Authoring-Layouts) — top-level format and base fields
 - [Authoring Layouts — Container](Authoring-Layouts-Container) — the base class; same `content` shape rules apply
 - [Authoring Layouts — Button Popup](Authoring-Layouts-ButtonPopup) — typical content for `header_content`
-- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/schema/layouts.json) — authoritative JSON schema
+- [`layouts.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/layouts.json) — authoritative JSON schema
