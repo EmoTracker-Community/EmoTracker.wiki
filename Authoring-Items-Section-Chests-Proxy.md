@@ -35,7 +35,7 @@ The `section` field uses EmoTracker's **code-style path syntax** for locating a 
 | Left click | Decrement the section's **available** chest count by one (mark one chest checked) |
 | Right click | Increment the section's **available** chest count by one (un-check one) |
 
-Both actions require the section's chests to be "manipulable" — either because the section has `always_allow_chest_manipulation: true`, or because the section's current accessibility is high enough (unlockable or better), or because the global **"Always allow clearing"** setting is on.
+Both actions require the section's chests to be "manipulable" — either because the section has `always_allow_chest_manipulation: true`, or because the section is currently reachable in some way, or because the global **"Always allow clearing"** setting is on.
 
 See [Item Types And Mouse Controls → Section Chests Proxy](Item-Types#section-chests-proxy) for the user-facing explanation.
 

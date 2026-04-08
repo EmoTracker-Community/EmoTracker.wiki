@@ -15,7 +15,7 @@ The default color scheme uses six main colors:
 | 🔴 **Red** | **Inaccessible.** Cannot be reached at all with your current items. |
 | ⚫ **Grey** | **Cleared.** You've already collected everything here. |
 
-> Some packs may use additional minor states with their own defaults — for example, **purple** is reserved for "unlockable" locations (something you can open with a key or keysanity item) and a similar shade for "glitch" accessibility. These show up only in packs that use them.
+> The default color scheme also reserves a few additional minor colors for internal/legacy states — these have their own keys in the override file (see below) but you'll rarely see them in everyday play.
 
 ## Customizing the colors
 
@@ -45,7 +45,7 @@ If you can't tell which one EmoTracker is using, look for `application_settings.
   "accessibility_inspect":       "CornflowerBlue", // Checkable but not reachable
   "accessibility_none":          "#ff3030",   // Inaccessible
   "accessibility_cleared":       "#333333",   // Cleared
-  "accessibility_unlockable":    "MediumPurple"   // Unlockable (key/keysanity)
+  "accessibility_unlockable":    "MediumPurple"
 }
 ```
 

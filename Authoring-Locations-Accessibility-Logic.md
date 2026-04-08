@@ -86,8 +86,8 @@ Use the `@` prefix to reference another **location** or **section** from a rule:
 
 | Syntax | Resolves to |
 |---|---|
-| `@Eastern Palace` | `1` if the location's overall base accessibility is `>= Unlockable` |
-| `@Eastern Palace/Dungeon` | `1` if that section's accessibility is `>= Unlockable` |
+| `@Eastern Palace` | `1` if the location is reachable in any way (inspect, sequence break, or full access) |
+| `@Eastern Palace/Dungeon` | `1` if that section is reachable in any way |
 
 The `@` is mandatory — without it, the runtime treats the string as an item code and looks it up in the item database. Names are matched case-insensitively. The slash separator is the only punctuation that matters inside the name; everything else is treated as part of it.
 
@@ -168,7 +168,6 @@ Rules don't return a yes/no — they return an **accessibility level**. The leve
 |---|---|---|
 | `None` | Red | Inaccessible. At least one required code is missing and no modifier covers it. |
 | `Partial` | Orange | Some sections of a location are accessible but others are not. (Computed at the location level, not the rule level.) |
-| `Unlockable` | Purple | An internal level the runtime uses for partially-resolved states. Rules don't typically produce it directly. |
 | `Inspect` | Blue | Visible/peekable but not reachable. Result of an `{inspect}` rule. |
 | `SequenceBreak` | Yellow | Reachable via sequence break / out-of-logic trick. Result of a `[seq-break]` rule. |
 | `Normal` | Green | Fully accessible right now. |

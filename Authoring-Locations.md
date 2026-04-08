@@ -83,7 +83,7 @@ Parsed in `EmoTracker.Data/LocationDatabase.cs:LoadLocation`. The location objec
 | `children` | array | no | empty | Nested locations whose accessibility is gated by this location's. |
 | `map_locations` | array | no | none | Where on which maps this location appears. See [Authoring Locations — Map Placement](Authoring-Locations-Map-Placement). |
 | `chest_opened_img` / `chest_unopened_img` | string | no | inherited / pack default | Override the chest icons used on this location's section UI (and inherited by sections). |
-| `always_allow_chest_manipulation` | boolean | no | `false` | If `true`, the user can click chests in this location's sections even when accessibility is below `Unlockable`. Useful for "always-fixed" locations. Inherits to sections. |
+| `always_allow_chest_manipulation` | boolean | no | `false` | If `true`, the user can click chests in this location's sections even when the section is not normally reachable. Useful for "always-fixed" locations. Inherits to sections. |
 | `auto_unpin_on_clear` | boolean | no | `false` | If `true`, the location automatically unpins itself once it's fully cleared. Inherits to sections. |
 
 ### Hierarchy and inheritance
@@ -137,8 +137,8 @@ These cascade from the pack defaults → location → section, so you only need 
 
 Anywhere a code is accepted (item codes, access rules, etc.), you can reference a location or section by name using the **`@` prefix**:
 
-- `@Eastern Palace` — references the *location*. Resolves to `1` (truthy) if the location's overall accessibility is at least `Unlockable`.
-- `@Eastern Palace/Dungeon` — references the *section*. Resolves to `1` if that section's accessibility is at least `Unlockable`.
+- `@Eastern Palace` — references the *location*. Resolves to `1` (truthy) if the location is reachable in any way (inspect, sequence break, or full access).
+- `@Eastern Palace/Dungeon` — references the *section*. Resolves to `1` if that section is reachable in any way.
 
 The `@` is mandatory — without it the runtime treats the string as an item code. Names are matched case-insensitively. This is how a section can require "another section is reachable" rather than directly listing the items needed.
 
