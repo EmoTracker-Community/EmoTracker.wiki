@@ -1,7 +1,7 @@
 **[Home](Home)**
 
 ### Users
-_User documentation is still being written — check back soon._
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
 
 ### Developers
 - [Hosting a Package Repository](Hosting-a-Package-Repository)
