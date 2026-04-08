@@ -8,11 +8,20 @@ It also covers EmoTracker's **`-dev` command-line flag**, which gives you a sepa
 
 ## Where EmoTracker looks for packs
 
-EmoTracker scans for installed packs at startup in **`<UserDirectory>/packs/`** (`PackInstallPath` in the source). Both forms live there as siblings:
+EmoTracker scans for installed packs at startup in the **`packs/`** subdirectory of its user data directory. The exact path depends on whether you launch EmoTracker normally or with the [`-dev` flag](#the--dev-command-line-flag):
+
+| Mode | Path |
+|---|---|
+| Normal | `<UserDirectory>/EmoTracker/packs/` |
+| `-dev` | `<UserDirectory>/EmoTracker/dev/packs/` |
+
+`<UserDirectory>` is your platform's user-files folder — typically `Documents` on Windows / macOS / Linux, or `%APPDATA%` on Windows if `Documents` isn't usable. See [Map Location Colors → Where the file goes](Map-Location-Colors#where-the-file-goes) for the full lookup order EmoTracker uses to pick between them. The fastest way to confirm which one is active on your system is to look for `application_settings.json` next to it.
+
+Both physical pack forms live in that `packs/` directory as siblings:
 
 ```
-<UserDirectory>/packs/
-├── alttpr_emotracker_emosaru/      ← loose directory (dev mode)
+<UserDirectory>/EmoTracker/packs/
+├── alttpr_my_tracker_yourname/     ← loose directory (dev mode)
 │   ├── manifest.json
 │   ├── scripts/
 │   ├── items/
@@ -21,8 +30,6 @@ EmoTracker scans for installed packs at startup in **`<UserDirectory>/packs/`** 
 ```
 
 The scanner walks every immediate subdirectory and every `*.zip` file at the root of `packs/`. Each becomes a candidate pack. Packs whose `manifest.json` is missing, malformed, or has no `uid` / `version` are silently rejected — see [Authoring a Manifest](Authoring-Manifest) for the parser's rules.
-
-The location of `<UserDirectory>` depends on your platform; see [Map Location Colors → Where the file goes](Map-Location-Colors#where-the-file-goes) for the lookup order. The fastest way to find it on your system is to look for `application_settings.json`.
 
 ## Dev mode: loose directory
 
@@ -33,10 +40,10 @@ While you're authoring a pack, the easiest workflow is to keep it as a loose dir
 1. **Name the directory after your pack's `uid`.** For example, if your manifest has `"uid": "alttpr_my_tracker_yourname"`, the folder should be `alttpr_my_tracker_yourname/`. EmoTracker doesn't strictly require this, but it matches what the Package Manager produces when it installs your pack from a repository (`<uid>.zip`), keeps your dev folder distinguishable from other packs, and avoids `uid` confusion if you ever ship and re-install your own pack.
 2. **Place it directly under `packs/`.** EmoTracker only scans the immediate children of `packs/`; nested folders aren't picked up.
 3. **Make sure `manifest.json` is at the root of the directory.** That is, the path should be `packs/<uid>/manifest.json`, not `packs/<uid>/<uid>/manifest.json`.
-4. **Reload the pack** from the gear menu's Installed Packages list to pick up your latest changes (or restart EmoTracker).
+4. **Reload the pack** to pick up changes — see [Reloading after edits](#reloading-after-edits) below.
 
 ```
-packs/
+<UserDirectory>/EmoTracker/packs/
 └── alttpr_my_tracker_yourname/
     ├── manifest.json
     ├── scripts/
@@ -49,9 +56,18 @@ packs/
 
 ### Reloading after edits
 
-EmoTracker doesn't watch the filesystem for changes — when you edit a file, you need to manually reload the pack so the runtime re-runs `init.lua` and re-parses the JSON. The fastest path is to switch away from the pack and back via the gear menu's **Installed Packages** list. Restarting EmoTracker also works but is slower.
+EmoTracker doesn't watch the filesystem for changes — when you edit a file, you need to tell the tracker to reload the pack so the runtime re-runs `init.lua` and re-parses the JSON.
 
-For Lua-script edits, the standard pattern is to keep EmoTracker open in one window and your editor open in another, and reload after every iteration. The script console (developer view) is where any errors and `print` calls go — leave it visible while you iterate.
+**The fastest way to reload is:**
+
+- **Press `F5`** in the main window, or
+- **Click the reload icon in the status bar** (bottom-right of the main window)
+
+Both invoke the same `RefreshCommand`, which calls `Tracker.Reload()` — that resets the pack's runtime state, re-runs your `init.lua`, and re-parses every items / locations / layouts file you load from it. Use this for **anything** you edit inside the pack: items, locations, layouts, Lua scripts, the pack-level `settings.json`, image files, etc.
+
+The standard authoring pattern is to keep EmoTracker open in one window and your editor open in another, then `F5` after every iteration. The script console (developer view) is where any errors and `print` calls go — leave it visible while you iterate.
+
+**The one thing reload doesn't pick up is `manifest.json` changes.** The manifest is read when EmoTracker first scans the `packs/` directory at startup, before the pack is ever "loaded". If you edit `manifest.json` (e.g., to bump the version, add a variant, or add the `platform` field for autotracking), you need to **fully restart EmoTracker** for the new manifest to take effect. Everything else can be picked up with `F5`.
 
 ## Shipping form: zip archive
 
@@ -123,15 +139,15 @@ Name your zip after your pack's `uid` — `<uid>.zip`. Three reasons:
 Before publishing, do a full round-trip on your own machine:
 
 1. Build the zip as described above.
-2. Drop it into your `<UserDirectory>/packs/` folder (or, if you want to test the install path, host it locally and add a one-pack `repository.json` as an Additional Repository in the Package Manager — see [Hosting a Package Repository → Test your repository locally](Hosting-a-Package-Repository#step-4-test-your-repository-locally)).
-3. Restart EmoTracker (or reload the package list from the Package Manager).
+2. Drop it into your `<UserDirectory>/EmoTracker/packs/` folder (or, if you want to test the install path, host it locally and add a one-pack `repository.json` as an Additional Repository in the Package Manager — see [Hosting a Package Repository → Test your repository locally](Hosting-a-Package-Repository#step-4-test-your-repository-locally)).
+3. Restart EmoTracker so the new zip is picked up by the next `packs/` scan.
 4. Confirm the pack appears in **Installed Packages** under the gear menu, loads cleanly, and behaves the same as the loose directory you authored against.
 
 If the pack doesn't show up, check the script console for errors and re-verify the zip structure with `unzip -l`.
 
 ## The `-dev` command-line flag
 
-Launching EmoTracker with **`-dev`** on the command line redirects EmoTracker's user data directory to a **separate `dev` sandbox**. Instead of using the normal `Documents/EmoTracker/` (or `%APPDATA%/EmoTracker/`) directory, the runtime uses `Documents/EmoTracker/dev/` (or `%APPDATA%/EmoTracker/dev/`).
+Launching EmoTracker with **`-dev`** on the command line redirects EmoTracker's user data directory to a **separate `dev` sandbox**. Instead of using `<UserDirectory>/EmoTracker/`, the runtime uses `<UserDirectory>/EmoTracker/dev/` — and so packs live in `<UserDirectory>/EmoTracker/dev/packs/` instead of `<UserDirectory>/EmoTracker/packs/`.
 
 This is implemented in `EmoTracker.Core/UserDirectory.cs` — when the command line contains `-dev`, the user-data path has `dev` appended and the runtime exposes an `IsDevMode` flag.
 
@@ -151,7 +167,7 @@ Nothing in the dev directory affects your normal install, and vice versa. You ca
 
 ### When to use it
 
-- **Authoring a new pack** — drop your dev directory in `<UserDirectory>/dev/packs/` and run EmoTracker with `-dev`. Your main install's pack list stays clean, and your pack's settings and saves don't pollute your normal usage.
+- **Authoring a new pack** — drop your dev directory in `<UserDirectory>/EmoTracker/dev/packs/` and run EmoTracker with `-dev`. Your main install's pack list stays clean, and your pack's settings and saves don't pollute your normal usage.
 - **Testing pre-release versions** of someone else's pack without removing the stable version from your main install.
 - **Reproducing a bug from scratch** — wipe the dev directory between runs without losing your real saves.
 
@@ -171,7 +187,7 @@ The tracker title bar / window doesn't currently advertise that you're in dev mo
 ### Tips
 
 - **Set up a dedicated shortcut** (`EmoTracker (Dev)`) so you can launch the dev sandbox with one click. Append `-dev` to the Target field on Windows or pass it as an argument in your launcher of choice.
-- **Symlink your pack folder** if you want to share data between dev and main installs. On Windows you can `mklink /D <UserDirectory>/dev/packs/<uid> <repo path>/<uid>` to keep your dev pack pointing at a working git repo.
+- **Symlink your pack folder** if you want to share data between dev and main installs. On Windows you can `mklink /D <UserDirectory>\EmoTracker\dev\packs\<uid> <repo path>\<uid>` to keep your dev pack pointing at a working git repo.
 - **Don't run dev and main side-by-side editing the same pack.** Both processes scan the same pack zip / folder; if both are loaded, both consume the same files and the picture gets confusing fast. Pick one at a time.
 
 ## Tips and pitfalls
@@ -181,7 +197,7 @@ The tracker title bar / window doesn't currently advertise that you're in dev mo
 - **Don't right-click-compress your pack folder.** Most OS zip tools wrap the folder in another directory inside the zip. Compress the folder's *contents* instead.
 - **Dev directory and zip both work — pick one per install.** EmoTracker sees both loose directories and `*.zip` files in the same `packs/` scan; if both have the same `uid`, only one is loaded and the precedence isn't guaranteed.
 - **Use `-dev` while authoring.** A clean sandbox keeps your main install untouched and makes it easy to verify your pack works on a "fresh" environment without uninstalling your real packs.
-- **Reload, don't restart, when iterating.** Switching the active pack via the Installed Packages menu is faster than restarting EmoTracker for every change.
+- **`F5` for everything except `manifest.json`.** `F5` (or the status-bar reload icon) re-runs your `init.lua` and re-parses every JSON file inside the pack. The only edit that requires a full app restart is a change to `manifest.json`, which is read once when EmoTracker scans `packs/` at startup.
 
 ## See also
 
