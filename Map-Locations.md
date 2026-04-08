@@ -1,6 +1,6 @@
 # Map Locations
 
-When a pack provides a map tracker, every spot on the map is a **location** — a chest, a dungeon entrance, a heart container, an NPC, etc. Locations are color-coded by [accessibility](Map-Location-Colors), and you click them to view details, mark them cleared, or pin them for later.
+When a pack provides a map tracker, every spot on the map is a **location** — a chest, a dungeon entrance, a heart container, an NPC, etc. Each location's **square on the map** is color-coded by [accessibility](Map-Location-Colors), and you click them to view details, mark them cleared, or pin them for later.
 
 This page covers everything you can do with locations on the map, inside the location popup, and in the Pinned Locations panel.
 
@@ -27,7 +27,7 @@ Left-clicking a location opens a popup like this:
 The popup is divided into:
 
 - **Title bar** — the location name, with a **pin button** in the top-right corner. Clicking the pin keeps this location visible in the [Pinned Locations](#the-pinned-locations-panel) panel.
-- **Accessibility color bar** — a vertical strip on the left edge of the popup colored by the location's overall accessibility (see [Map Location Colors](Map-Location-Colors) for what each color means).
+- **Pack-defined color bar** — a vertical strip on the left edge of the popup. This is **not** an accessibility indicator — it's a custom color chosen by the pack author, typically used to visually group related locations (by region, by "all dungeons", etc.). Locations that belong to the same group share the same bar color. The color of the location's **square on the map itself** is what reflects accessibility; see [Map Location Colors](Map-Location-Colors).
 - **One or more sections** — every checkable spot inside the location. Each section has:
   - A **section name**, colored by that section's individual accessibility
   - An optional **capturable item slot** (the dashed-outline empty box) for marking what item was found there
@@ -40,7 +40,7 @@ A single location can have several sections — useful for dungeons that have a 
 
 ![Eastern Palace popup with two sections annotated](images/location-popup-multi-section-annotated.png)
 
-In the example above, **Eastern Palace** has two sections: a **Dungeon** row of chests and a separate **Armos** section for the boss reward. The red color bar on the left tells you the location is currently inaccessible overall, while each section's name is colored by its own accessibility.
+In the example above, **Eastern Palace** has two sections: a **Dungeon** row of chests and a separate **Armos** section for the boss reward. The red bar on the left is the pack's group color for this location (the official ALttPR pack uses red for dungeons), not an accessibility signal. Each section's name, on the other hand, **is** colored by its own accessibility.
 
 ## Clicking on chests in a section
 
