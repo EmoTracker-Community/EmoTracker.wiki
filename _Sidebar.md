@@ -15,6 +15,7 @@
 <summary><b>The Basics</b></summary>
 
 - [Developer Setup](Developer-Setup)
+- [Authoring a Manifest](Authoring-Manifest)
 - [Image Filters](Authoring-Image-Filters)
 
 </details>

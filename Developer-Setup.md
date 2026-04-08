@@ -144,7 +144,7 @@ my_pack/
 └── images/               # Pack's icon/image assets referenced from JSON
 ```
 
-- `manifest.json` is the only file EmoTracker strictly requires at a known path — it tells EmoTracker the pack's name, game, variants, etc.
+- `manifest.json` is the only file EmoTracker strictly requires at a known path — it tells EmoTracker the pack's name, game, variants, etc. See [Authoring a Manifest](Authoring-Manifest) for the full reference.
 - Everything else is loaded by your Lua code via `Tracker:AddItems("items/common.json")`, `Tracker:AddLocations(...)`, `Tracker:AddLayouts(...)`, etc.
 - Files are always referenced **relative to the pack root** in the JSON paths you pass to those functions.
 
@@ -156,6 +156,7 @@ my_pack/
 
 ## See also
 
+- [Authoring a Manifest](Authoring-Manifest) — the `manifest.json` reference, including the JSON schema you can wire into VS Code
 - [Authoring Items](Authoring-Items) — the items JSON format, with links to per-type sub-pages
 - [Authoring — Image Filters](Authoring-Image-Filters) — the `img_mods` / `disabled_img_mods` filter spec used across all item types
 - [Hosting a Package Repository](Hosting-a-Package-Repository) — once your pack is ready, publish it

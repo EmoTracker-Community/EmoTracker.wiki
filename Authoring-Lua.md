@@ -31,7 +31,7 @@ EmoTracker hosts your scripts via [NLua](https://github.com/NLua/NLua) running a
 - **`import` is a no-op.** It's stubbed out so scripts that come from an environment expecting it don't break.
 - **`print` is rewired** to write to EmoTracker's script console (the same one you see in the developer view) instead of stdout.
 
-If your pack genuinely needs filesystem access (e.g. for cached state), you have to flag the pack as `Unsafe` in its `manifest.json`. Doing so triggers a warning icon in the [Package Manager](Installing-And-Loading-Packages) and discourages most users from installing it — only do this if there's no alternative.
+If your pack genuinely needs filesystem access (e.g. for cached state), you have to set `enable_unsafe_scripting: true` in its [`manifest.json`](Authoring-Manifest#unsafe-scripting). Doing so triggers a warning icon in the [Package Manager](Installing-And-Loading-Packages) and discourages most users from installing it — only do this if there's no alternative.
 
 ## Globals exposed to your scripts
 
