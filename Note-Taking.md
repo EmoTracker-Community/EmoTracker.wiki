@@ -1,13 +1,8 @@
 # Note Taking
 
-EmoTracker includes a note-taking extension that lets you attach Markdown-formatted notes and item references to individual locations. Notes are saved and restored with your tracker save file.
+EmoTracker lets you attach Markdown-formatted notes and item references to individual locations. Notes are always available and require no configuration. They are saved and restored with your tracker save file.
 
-## Enabling note taking
-
-1. Open **Settings** (the gear icon in the status bar).
-2. Under the **Extensions** section, enable **Note Taking**.
-
-Once enabled, a small pencil icon appears next to each location in the location list. The icon is white when the location has no notes, and highlighted in the active colour when at least one note exists.
+A small pencil icon appears next to each location in the location list. The icon is white when the location has no notes, and highlighted in the active colour when at least one note exists.
 
 ## Opening the notes panel
 
