@@ -24,7 +24,7 @@ Note text supports standard Markdown formatting. Some useful examples:
 | `- item` | bullet list item |
 | `[link text](url)` | clickable hyperlink |
 
-Notes are rendered live as you type — you see the formatted output directly, not the raw Markdown source.
+While editing, you see the raw Markdown source. Once you commit the note, it is displayed as rendered HTML.
 
 ## Pinning items to a note
 
