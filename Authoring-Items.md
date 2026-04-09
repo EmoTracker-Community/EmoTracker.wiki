@@ -57,6 +57,39 @@ All item types inherit the following base fields, parsed in `ItemBase.CreateItem
 | `mask_input` | boolean | no | `false` | If `true`, only the visible pixels of the current image are clickable. If `false`, the item's whole rectangular area is clickable. |
 | `ignore_user_input` | boolean | no | `false` | If `true`, the item ignores mouse clicks entirely (useful for script-driven items). |
 | `disabled_image_filter` | string | no | inherited from tracker | Override the image filter applied to disabled / potential states for this item. |
+| `phonetic_substitutes` | string[] | no | — | Alternate spoken phrases the voice control system should recognise as this item's name. See [Voice control](#voice-control) below. |
+
+## Voice control
+
+EmoTracker's voice control extension maps item names to spoken commands. When a player says *"hey tracker track hookshot"*, the extension looks up `hookshot` in its command table. Because the bundled speech model (Vosk small-en-us) treats `hookshot` as a single unknown word, the extension applies an **automatic word-split heuristic**: it recursively finds the longest known prefix of the word and splits there, so `hookshot` becomes `hook shot`, `silverarrows` becomes `silver arrows`, and so on.
+
+For most items the heuristic is sufficient. Use `phonetic_substitutes` when:
+
+- The automatic split produces the wrong pronunciation (e.g. `boomerang` splits fine, but you'd rather also accept `boom rang`)
+- You want a completely different spoken alias (e.g. `"bow"` as a shorthand for `"fairy bow"`)
+- The word genuinely has no valid split and you want a pronounceable fallback
+
+```json
+{
+  "name": "Hookshot",
+  "type": "toggle",
+  "img": "images/items/hookshot.png",
+  "codes": "hookshot",
+  "phonetic_substitutes": ["hook shot"]
+}
+```
+
+```json
+{
+  "name": "Silver Arrows",
+  "type": "toggle",
+  "img": "images/items/silver_arrows.png",
+  "codes": "silverarrows",
+  "phonetic_substitutes": ["silver arrows", "silver arrow"]
+}
+```
+
+All substitutes register the **same voice command action** as the canonical name, so any recognised variant triggers the same result. The canonical name is always registered as well — you do not need to include it in `phonetic_substitutes`.
 
 ## Codes
 
