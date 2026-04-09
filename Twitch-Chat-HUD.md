@@ -4,9 +4,25 @@ EmoTracker's Twitch Chat HUD extension connects to your Twitch channel and lets 
 
 ## Setup
 
-1. Open **Settings** (the gear icon in the status bar).
-2. Under **Extensions → Twitch Chat HUD**, enter your **Twitch channel name** (your Twitch username, lowercase).
-3. Close Settings. A Twitch icon will appear in the status bar.
+Twitch configuration is done by editing `application_settings.json` in your EmoTracker data directory:
+
+| Platform | Path |
+|---|---|
+| Windows | `%USERPROFILE%\Documents\EmoTracker\application_settings.json` |
+| macOS | `~/Documents/EmoTracker/application_settings.json` |
+| Linux | `~/Documents/EmoTracker/application_settings.json` |
+
+If your Documents folder does not exist or is not writable, EmoTracker falls back to `%APPDATA%\EmoTracker\` (Windows) or `~/.config/EmoTracker/` (macOS / Linux).
+
+Add your Twitch channel name (your Twitch username, lowercase) using the `twitch_channel` key:
+
+```json
+{
+  "twitch_channel": "yourchannel"
+}
+```
+
+Edit the file while EmoTracker is closed, then relaunch. Once a channel name is configured, a Twitch icon will appear in the status bar.
 
 ## Connecting and disconnecting
 
@@ -19,27 +35,25 @@ EmoTracker connects as the read-only `EmoTracker` account and never posts to cha
 
 ## How commands work
 
-Commands are typed in your Twitch chat with a `!` prefix, followed by the item code and optional modifier:
+Viewers type commands in chat using the `!tracker` prefix, followed by the item code and an optional modifier:
 
 ```
-!emotrack [item_code]
-!emotrack [item_code] off
-!emotrack [item_code] down
-!emotrack [item_code] [stage_code]
+!tracker [item_code]
+!tracker [item_code] off
+!tracker [item_code] down
+!tracker [item_code] [stage_code]
 ```
-
-The word before the item code (here `emotrack`) can be anything — EmoTracker listens to all `!` commands and uses the **first argument** as the item code. Using a consistent prefix like `!emotrack` keeps commands readable in chat.
 
 ### Item command reference
 
 | Chat message | Effect |
 |---|---|
-| `!emotrack [code]` | Toggle item on, advance progressive by one step, or increment consumable |
-| `!emotrack [code] off` | Toggle item off |
-| `!emotrack [code] down` | Downgrade a progressive item by one step, or decrement a consumable |
-| `!emotrack [code] [stage]` | Advance a progressive or toggle-badged item to the named stage code |
+| `!tracker [code]` | Toggle item on, advance progressive by one step, or increment consumable |
+| `!tracker [code] off` | Toggle item off |
+| `!tracker [code] down` | Downgrade a progressive item by one step, or decrement a consumable |
+| `!tracker [code] [stage]` | Advance a progressive or toggle-badged item to the named stage code |
 
-Item codes are the `codes` values defined in the pack's items JSON. For example, if an item is defined with `"codes": "hookshot"`, the command is `!emotrack hookshot`.
+Item codes are the `codes` values defined in the pack's items JSON. For example, if an item is defined with `"codes": "hookshot"`, the command is `!tracker hookshot`.
 
 ## Permissions
 
@@ -64,11 +78,11 @@ The broadcaster has access to additional management commands:
 
 | Chat message | Effect |
 |---|---|
-| `!emotrack reset` | Reload the current pack (resets all items to their defaults) |
-| `!emotrack add [username]` | Add a viewer to the whitelist |
-| `!emotrack remove [username]` | Remove a viewer from the whitelist |
-| `!emotrack ban [username]` | Block a viewer from issuing commands |
-| `!emotrack unban [username]` | Remove a viewer from the block list |
+| `!tracker reset` | Reload the current pack (resets all items to their defaults) |
+| `!tracker add [username]` | Add a viewer to the whitelist |
+| `!tracker remove [username]` | Remove a viewer from the whitelist |
+| `!tracker ban [username]` | Block a viewer from issuing commands |
+| `!tracker unban [username]` | Remove a viewer from the block list |
 
 ## Managing permissions
 
@@ -97,7 +111,7 @@ Edit this file in any text editor while EmoTracker is closed to adjust defaults 
 ## Troubleshooting
 
 **The Twitch icon does not appear in the status bar**
-: Make sure you have entered a channel name in Settings and that it is not blank.
+: Make sure `twitch_channel` is set in `application_settings.json` and is not blank.
 
 **Commands are typed correctly but nothing happens**
 : Confirm EmoTracker shows as **Connected** in the status bar context menu. Check that the viewer issuing the command has the required permission level — by default, only moderators (and the broadcaster) can use item commands.
