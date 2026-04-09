@@ -7,6 +7,9 @@
 - [Map Location Colors](Map-Location-Colors)
 - [Saving and Loading](Saving-and-Loading)
 - [Autotracking](Autotracking)
+- [NDI Broadcasting](NDI)
+- [Twitch Chat HUD](Twitch-Chat-HUD)
+- [Note Taking](Note-Taking)
 - [Voice Control](Voice-Control)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 
