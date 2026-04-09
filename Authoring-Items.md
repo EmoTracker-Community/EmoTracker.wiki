@@ -59,38 +59,6 @@ All item types inherit the following base fields, parsed in `ItemBase.CreateItem
 | `disabled_image_filter` | string | no | inherited from tracker | Override the image filter applied to disabled / potential states for this item. |
 | `phonetic_substitutes` | string[] | no | — | Alternate spoken phrases the voice control system should recognise as this item's name. See [Voice control](#voice-control) below. |
 
-## Voice control
-
-EmoTracker's voice control extension maps item names to spoken commands. When a player says *"hey tracker track hookshot"*, the extension looks up `hookshot` in its command table. Because the bundled speech model (Vosk small-en-us) treats `hookshot` as a single unknown word, the extension applies an **automatic word-split heuristic**: it recursively finds the longest known prefix of the word and splits there, so `hookshot` becomes `hook shot`, `silverarrows` becomes `silver arrows`, and so on.
-
-For most items the heuristic is sufficient. Use `phonetic_substitutes` when:
-
-- The automatic split produces the wrong pronunciation (e.g. `boomerang` splits fine, but you'd rather also accept `boom rang`)
-- You want a completely different spoken alias (e.g. `"bow"` as a shorthand for `"fairy bow"`)
-- The word genuinely has no valid split and you want a pronounceable fallback
-
-```json
-{
-  "name": "Hookshot",
-  "type": "toggle",
-  "img": "images/items/hookshot.png",
-  "codes": "hookshot",
-  "phonetic_substitutes": ["hook shot"]
-}
-```
-
-```json
-{
-  "name": "Silver Arrows",
-  "type": "toggle",
-  "img": "images/items/silver_arrows.png",
-  "codes": "silverarrows",
-  "phonetic_substitutes": ["silver arrows", "silver arrow"]
-}
-```
-
-All substitutes register the **same voice command action** as the canonical name, so any recognised variant triggers the same result. The canonical name is always registered as well — you do not need to include it in `phonetic_substitutes`.
-
 ## Codes
 
 Many item types accept a `codes` field (sometimes on each stage). **Codes** are the mechanism items use to advertise "state" to the rest of the pack:
@@ -137,10 +105,45 @@ Pick the sub-page for the type of item you're authoring. Each sub-page documents
 
 Each type has its own left-click / right-click semantics. The [Item Types And Mouse Controls](Item-Types) page (under For Users) is the canonical reference for what clicks do — it's worth skimming even as an author, because it's what your players will actually see.
 
+## Voice control
+
+EmoTracker's voice control extension maps item names to spoken commands. When a player says *"hey tracker track hookshot"*, the extension looks up `hookshot` in its command table. Because the bundled speech model treats `hookshot` as a single unknown word, the extension applies an **automatic word-split heuristic**: it recursively finds the longest known prefix of the word and splits there, so `hookshot` becomes `hook shot`, `silverarrows` becomes `silver arrows`, and so on.
+
+For most items the heuristic is sufficient. Use `phonetic_substitutes` when:
+
+- The automatic split produces the wrong result
+- You want a completely different spoken alias (e.g. `"bow"` as a shorthand for `"fairy bow"`)
+- The word genuinely has no valid split and you want a pronounceable fallback
+
+```json
+{
+  "name": "Hookshot",
+  "type": "toggle",
+  "img": "images/items/hookshot.png",
+  "codes": "hookshot",
+  "phonetic_substitutes": ["hook shot"]
+}
+```
+
+```json
+{
+  "name": "Silver Arrows",
+  "type": "toggle",
+  "img": "images/items/silver_arrows.png",
+  "codes": "silverarrows",
+  "phonetic_substitutes": ["silver arrows", "silver arrow"]
+}
+```
+
+All substitutes register the **same voice command action** as the canonical name, so any recognised variant triggers the same result. The canonical name is always registered as well — you do not need to include it in `phonetic_substitutes`.
+
+For setup instructions, the full command reference, and troubleshooting, see [Voice Control](Voice-Control).
+
 ## See also
 
 - [Developer Setup](Developer-Setup) — tooling, schema validation, Lua/JSON learning resources
 - [Authoring — Image Filters](Authoring-Image-Filters) — the `img_mods` / `disabled_img_mods` filter spec
 - [Item Types And Mouse Controls](Item-Types) — the user-facing overview of each type's behavior
+- [Voice Control](Voice-Control) — setup, prerequisites, and command reference
 - [Hosting a Package Repository](Hosting-a-Package-Repository) — publishing your finished pack
 - [items.json JSON schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/items.json) — the authoritative schema file
