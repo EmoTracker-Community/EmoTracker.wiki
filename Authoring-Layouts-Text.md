@@ -12,6 +12,7 @@ Parsed in `EmoTracker.Data/Layout/TextBlock.cs`. Note: this type is not currentl
 |---|---|---|---|---|
 | `type` | `"text"` | **yes** | — | Literal string. |
 | `text` | string | **yes** | — | The text to display. |
+| `font_size` | number | no | `-1.0` | Font size for the text, in points. Omit or set to `-1.0` to inherit the font size from the visual tree. |
 
 Plus the standard base fields from [Authoring Layouts → Fields every layout element shares](Authoring-Layouts#fields-every-layout-element-shares). Use `foreground` for text color and `background` for the surrounding fill.
 
@@ -39,6 +40,17 @@ Plus the standard base fields from [Authoring Layouts → Fields every layout el
 }
 ```
 
+### A label with an explicit font size
+
+```json
+{
+  "type": "text",
+  "text": "Key Items",
+  "font_size": 16,
+  "h_alignment": "center"
+}
+```
+
 ### A label inside a docked header
 
 ```json
@@ -61,7 +73,7 @@ Plus the standard base fields from [Authoring Layouts → Fields every layout el
 
 - **No formatting markup.** The `text` field is plain text — there's no markdown, HTML, or rich-text support. For multi-line text, embed `\n` newlines in the JSON string.
 - **Foreground = text color.** Use the base `foreground` field, which is parsed as a web color. Defaults to whatever the runtime theme provides if you don't set it.
-- **No font controls.** The text element uses the runtime's default font. There's currently no way to set font face, size, or style from JSON for text elements.
+- **Font size only.** You can control font size with `font_size`. Font face and style are not configurable from JSON.
 - **Text doesn't auto-shrink.** If the text is longer than the layout slot allows, it overflows. Pair text with a sized parent or use a short label.
 - **Schema status.** The `text` element type is currently absent from the layouts schema's `enum`, so VS Code's JSON validator may flag it. The parser still supports it.
 
