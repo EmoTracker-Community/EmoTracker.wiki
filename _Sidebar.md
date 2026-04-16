@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 ## For Users
+- [Installation](Installation)
 - [Installing and Loading Packages](Installing-And-Loading-Packages)
 - [Item Types and Mouse Controls](Item-Types)
 - [Map Locations](Map-Locations)
