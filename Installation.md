@@ -62,10 +62,20 @@ tar xf EmoTracker-VERSION-osx-universal.tar.gz
 
 This produces `EmoTracker.app`.
 
-### 3. Move to Applications (recommended)
+### 3. Move to Applications
 
-Drag `EmoTracker.app` into your `/Applications` folder so macOS treats it as a properly
-installed application. You can also run it from any other location.
+Drag `EmoTracker.app` into your `/Applications` folder.
+
+> **Warning: Running from outside `/Applications` will break auto-updates**
+>
+> macOS applies **App Translocation** to apps that are run directly from a download location
+> (e.g. your Downloads folder or an unextracted archive). When translocation is active, macOS
+> runs the app from a hidden read-only path, which prevents the built-in auto-updater from
+> replacing the app bundle. EmoTracker will detect this and abort the update with a warning
+> rather than fail silently.
+>
+> Moving `EmoTracker.app` to `/Applications` (or any other permanent folder outside your
+> Downloads directory) clears the translocation flag and allows updates to work correctly.
 
 ### 4. First launch — Gatekeeper
 
