@@ -20,13 +20,15 @@ That's the entire contract — define a global with the right name and the runti
 
 ## The callback list
 
-Implemented in `EmoTracker.Data/ScriptManager.cs:InvokeStandardCallback`. Every callback is a no-arg, no-return function — there's no payload and no return value the runtime cares about.
+Implemented in `EmoTracker.Data/ScriptManager.cs:InvokeStandardCallback`. Most callbacks are no-arg, no-return functions. The exceptions are the location callbacks, which receive a `section` argument (see below). No callback's return value is used by the runtime.
 
 | Function name | When the runtime calls it |
 |---|---|
 | `tracker_on_pack_ready` | Once, after the pack's items / locations / layouts have all finished loading and the runtime is ready to be used. The right place to do "set up everything that needs to happen exactly once". |
 | `tracker_on_accessibility_updating` | Right before the runtime begins refreshing accessibility state across the location database. Useful for caching whatever you need to read during the refresh, or recording the previous state for diffing. |
 | `tracker_on_accessibility_updated` | Right after the runtime finishes refreshing accessibility state. Useful for any cross-location bookkeeping that needs the latest accessibility values to be in place. |
+| `tracker_on_location_updating(section)` | Right before any values on a location are changed. Useful for caching whatever you need to read during the update, or recording the previous state for diffing. Only triggers on AvailableChestCount and CapturedItem changes. Callback passes in the corresponding Location Section object: section.Owner.Name and section.Name can be referenced to retrieve the full location name. |
+| `tracker_on_location_updated(section)` | Right after the location has changed. Useful for any additional actions needing to be performed following a change to a location. Only triggers on AvailableChestCount and CapturedItem changes. Callback passes in the corresponding Location Section object: section.Owner.Name and section.Name can be referenced to retrieve the full location name. |
 | `tracker_on_begin_loading_save_file` | Just before the runtime starts loading state from a save file. Use it to clear any in-Lua caches that might collide with the loaded state. |
 | `tracker_on_finish_loading_save_file` | Just after a save file finishes loading. Use it to recompute anything derived from item / location state. |
 | `autotracker_started` | When the user has connected the autotracker. **Not** the place to register memory watches — those have to be registered at pack init for the autotracker icon to appear at all. Use this for per-connection setup like notifications, logging, or resetting session-specific Lua state. Optional. See [Authoring Lua — Autotracking](Authoring-Lua-Autotracking) for the full lifecycle. |
@@ -93,6 +95,27 @@ end
 
 For per-item save data, use the [LuaItem](Authoring-Lua-Items) `SaveFunc` / `LoadFunc` instead — they integrate with the standard save/load pipeline cleanly.
 
+### React to a location change
+
+```lua
+local previous_chest_count = {}
+
+function tracker_on_location_updating(section)
+    -- Record the state before the change so we can diff it afterward
+    local key = section.Owner.Name .. "/" .. section.Name
+    previous_chest_count[key] = section.AvailableChestCount
+end
+
+function tracker_on_location_updated(section)
+    local key = section.Owner.Name .. "/" .. section.Name
+    local prev = previous_chest_count[key]
+    if prev ~= nil and section.AvailableChestCount ~= prev then
+        print(key .. " chest count changed from " .. tostring(prev)
+              .. " to " .. tostring(section.AvailableChestCount))
+    end
+end
+```
+
 ### React to an autotracker connection
 
 ```lua
@@ -124,7 +147,7 @@ See [Authoring Lua — Autotracking](Authoring-Lua-Autotracking) for the full me
 
 ## Tips and pitfalls
 
-- **All callbacks are no-arg.** None of them receive any payload or context — pull the data you need from the global objects (`Tracker`, `LocationDatabase`, etc.) directly.
+- **Most callbacks are no-arg**, but `tracker_on_location_updating` and `tracker_on_location_updated` each receive a `section` argument. For all other callbacks, pull the data you need from the global objects (`Tracker`, `LocationDatabase`, etc.) directly.
 - **Define callbacks as Lua globals**, not as table fields. The runtime looks them up via `mLua[functionName]`, which only resolves globals.
 - **Don't write callbacks with the same name as a built-in Lua function.** Avoid `print`, `pairs`, `ipairs`, etc. as callback names.
 - **Be careful with `tracker_on_accessibility_updating` / `_updated`.** They fire on **every** accessibility refresh, which can be many times per second during normal play. Keep them fast — don't do heavy work in them, and use the re-entrancy guard to your advantage instead of fighting it.
