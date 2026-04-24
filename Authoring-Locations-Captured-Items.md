@@ -93,6 +93,37 @@ The reasoning: capturing is a *commitment* that the player has identified what's
 
 If the user has the **"Pin locations on item capture"** setting enabled in EmoTracker's preferences, capturing an item automatically pins the location to the [Pinned Locations](Map-Locations#the-pinned-locations-panel) panel. This is a runtime user preference, not something you control from JSON — but you should be aware it can happen, so don't be surprised when test users report locations sticking around after they capture into them.
 
+## Auto-clearing the section on capture (`clear_on_capture`)
+
+Set `clear_on_capture: true` on a section to automatically set its chest count to zero the moment an item is captured into it:
+
+```json
+{
+  "name": "Entrance",
+  "item_count": 1,
+  "capture_item": true,
+  "clear_on_capture": true
+}
+```
+
+When `clear_on_capture` is set, the capture slot is **not** cleared — the item you just captured remains in the slot. This is intentional: `clear_on_capture` means "capturing this item is equivalent to having collected this check but we want to remember it later", so the capture record persists.
+
+## Adding a badge to the map (`capture_badge_offset`)
+
+Set `capture_badge_offset` on a section to automatically show the captured item's icon as a badge on the parent location's map pin. This is a way to display "what was at this spot" directly on the map:
+
+```json
+{
+  "name": "Entrance",
+  "item_count": 1,
+  "capture_item": true,
+  "capture_badge_offset": "0, 0",
+  "clear_on_capture": true
+}
+```
+
+The value is an `"x, y"` pixel offset nudging the badge from its map-placement anchor. Badge position, size, and alignment are further controlled by the `badge_alignment`, `badge_offset`, and `badge_size` fields on the `map_locations` entry. For the full reference, see [Authoring-Locations-Capture-Badges].
+
 ## What happens when a section is cleared with a capture
 
 When the player clears the last chest in a captured section (via right-click on the location's map icon, or by manipulating the chest count down to zero), the runtime calls:
@@ -107,7 +138,23 @@ if (value == 0 && CapturedItem != null)
 
 That `AdvanceToCode()` call asks the captured item itself to advance one step — for a [Toggle](Authoring-Items-Toggle) it activates, for a [Progressive](Authoring-Items-Progressive) it goes to the next stage, etc. The intent: capturing an item then clearing the section means "I went here and got this item", so the item's tracker state should reflect that automatically.
 
-After the advance, the slot is cleared back to empty. This is intentional — the section is now cleared, the captured information has been "committed" to the actual item state, and the slot is ready to be reused if the player un-clears the section later.
+After the advance, the slot is cleared back to empty. The section is now cleared, the captured information has been "committed" to the actual item state, and the slot is ready to be reused if the player un-clears the section later.
+
+This default behavior has two exemptions:
+
+- **`clear_on_capture: true`** — when `clear_on_capture` triggers the section clear, the capture is preserved (it was just set). The section clears; the slot does not.
+- **`capture_persist: true`** — opt into preserving the capture and its badge even when the section is cleared by any means (user interaction, autotracker, etc.):
+
+```json
+{
+  "name": "Ledge",
+  "item_count": 1,
+  "capture_item": true,
+  "capture_persist": true
+}
+```
+
+With `capture_persist: true`, clearing the section does **not** call `AdvanceToCode()` on the captured item and does not clear the slot. The player can still manually clear the capture from the UI. Use this when you want the map (or section UI) to continue showing what was there after the section is marked done.
 
 ## Examples
 
@@ -184,4 +231,5 @@ Tracker:AddLocations("locations/overworld.json")
 - [Authoring Locations — Accessibility Logic → Inspect](Authoring-Locations-Accessibility-Logic#inspect--rule-) — the modifier captures interact with
 - [Authoring Items](Authoring-Items) — the items system that captured items reference
 - [Map Locations → Capturable item slots](Map-Locations#capturable-item-slots) — user-facing view
+- [Authoring-Locations-Capture-Badges] — showing captured items as badge icons on map
 - [`locations.json` schema](https://github.com/EmoTracker-Community/EmoTracker-Service/blob/main/sdk/schema/locations.json) — authoritative JSON schema
