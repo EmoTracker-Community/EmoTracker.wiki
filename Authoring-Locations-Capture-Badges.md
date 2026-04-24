@@ -1,6 +1,6 @@
 # Authoring Locations — Capture Badges
 
-When a section with a [captured item slot](Authoring-Locations-Captured-Items) also defines `capture_badge_offset`, EmoTracker will **automatically place the captured item's icon as a badge on the parent location's map pin** whenever an item is captured into that slot. This is a zero-Lua way to show "what was at this spot" directly on the map — no custom scripting required.
+When a section with a [captured item slot](Authoring-Locations-Captured-Items) also defines `capture_badge_offset`, EmoTracker will **automatically place the captured item's icon as a badge on the parent location's map pin** whenever an item is captured into that slot. This is a way to show "what was at this spot" directly on the map — no custom scripting required.
 
 > This page covers capture badge authoring. For the base capture slot feature, see [Authoring Locations — Captured Items](Authoring-Locations-Captured-Items). For the full placement fields reference (`badge_alignment`, `badge_offset`, `badge_size`), see [Authoring Locations — Map Placement](Authoring-Locations-Map-Placement).
 
@@ -39,7 +39,9 @@ The `"x, y"` offset on the section is a nudge that applies on top of the placeme
 
 ### 2. `badge_alignment` and `badge_offset` on `map_locations`
 
-Each entry in `map_locations` can independently control where all badges on that placement sit:
+Each entry in `map_locations` can independently control where all badges on that placement sit. A badge will be centered on one of nine anchor points of the map location square. The image below shows the nine anchor points and a badge aligned to the `bottomright` corner. Adding an additional `badge_offset` will nudge the badge in any direction relative to the standard anchor point:
+
+<img width="131" height="133" alt="badge-alignment" src="https://github.com/user-attachments/assets/5a60a87d-5e1b-498a-b2bc-ab86e5d00ff5" />
 
 | Field | Type | Default | Description |
 |---|---|---|---|
@@ -141,7 +143,7 @@ This pairs naturally with `capture_badge_offset`: the player captures the item, 
 
 The player captures the item (section auto-clears), the badge shows permanently on the map dot.
 
-### Dungeon boss — badge with explicit persist
+### Dungeon boss and prize — multiple badges with explicit persist
 
 ```json
 {
@@ -152,10 +154,18 @@ The player captures the item (section auto-clears), the badge shows permanently 
       "name": "Boss",
       "item_count": 1,
       "capture_item": true,
-      "capture_badge_offset": "0, 0",
+      "capture_layout": "tracker_capture_bosses",
+      "capture_badge_offset": "-40, 0",
+      "capture_persist": true
+    },
+    {
+      "name": "Prize",
+      "item_count": 1,
+      "capture_item": true,
+      "capture_layout": "tracker_capture_prizes",
+      "capture_badge_offset": "40, 0",
       "capture_persist": true,
-      "hosted_item": "ep_prize",
-      "access_rules": [ "lamp,bow,bigkey0" ]
+      "hosted_item": "ep_prize"
     }
   ],
   "map_locations": [
@@ -163,13 +173,14 @@ The player captures the item (section auto-clears), the badge shows permanently 
       "map": "lightworld",
       "x": 1850,
       "y": 380,
-      "badge_alignment": "bottomright"
+      "badge_alignment": "center"
     }
   ]
 }
 ```
+<img width="212" height="523" alt="image" src="https://github.com/user-attachments/assets/38e1cd5a-7419-49d9-9fb5-9e743f02b454" />
 
-The boss prize badge stays on the map dot even after the section is cleared, so the player can always see what prize was in this dungeon.
+The boss and prize badge stays on the map dot even after the section is cleared, so the player can always see what they were for this dungeon. Notice the differing `capture_badge_offset` for each of the types of badges.
 
 ## Tips and pitfalls
 
