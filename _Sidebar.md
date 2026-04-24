@@ -52,6 +52,7 @@
   - [Captured Items](Authoring-Locations-Captured-Items)
   - [Hosted Items](Authoring-Locations-Hosted-Items)
   - [Map Placement](Authoring-Locations-Map-Placement)
+  - [Capture Badges](Authoring-Locations-Capture-Badges)
 
 </details>
 
