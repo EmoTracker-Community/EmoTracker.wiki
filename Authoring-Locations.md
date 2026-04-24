@@ -112,6 +112,9 @@ Each entry inside a location's `sections` array is its own object. Parsed in the
 | `clear_as_group` | boolean | no | `true` | If `true`, clicking any chest in the section clears all of them at once; right click resets all. If `false`, each click toggles one chest. |
 | `capture_item` | boolean | no | `false` | If `true`, the section gets a [capturable item slot](Authoring-Locations-Captured-Items) next to its chests. |
 | `capture_item_layout` | string | no | the pack default | Which already-loaded layout to use for the section's capture-item picker popup. See [Captured Items](Authoring-Locations-Captured-Items). |
+| `capture_badge_offset` | string | no | none | When set, displays the captured item's icon as a badge on this location's map pins. Value is `"x, y"` pixel offset applied on top of the placement's badge alignment. Requires `capture_item: true`. See [BADGEREFERENCE]. |
+| `clear_on_capture` | boolean | no | `false` | If `true`, capturing an item in this section automatically clears its chest count to zero. The capture slot itself is not cleared. See [BADGEREFERENCE]. |
+| `capture_persist` | boolean | no | `false` | If `true`, the captured item (and any associated map badge) persists after the section is cleared rather than being committed and cleared. See [BADGEREFERENCE]. |
 | `hosted_item` | string | no | none | A code identifying an item that this section "hosts" — typically a dungeon prize or boss reward. See [Hosted Items](Authoring-Locations-Hosted-Items). |
 | `access_rules` | array of string | no | always accessible | Logic for whether this section is reachable. See [Authoring Locations — Accessibility Logic](Authoring-Locations-Accessibility-Logic). |
 | `visibility_rules` | array of string | no | always visible | Logic for whether this section even appears in the UI. Same syntax as `access_rules` but applied to visibility. See [Authoring Locations — Visibility](Authoring-Locations-Visibility). |
