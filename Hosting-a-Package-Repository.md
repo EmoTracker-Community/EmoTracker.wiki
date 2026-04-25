@@ -119,8 +119,8 @@ The client uses standard HTTPS GETs and bypasses caches, so any reachable static
 Before sharing it, verify the repository loads correctly in your own EmoTracker install:
 
 1. Open EmoTracker's settings.
-2. Find the **Additional Repositories** section.
-3. Paste the URL to your `repository.json`.
+2. Find the `package_repositories` array.
+3. Add the URL to your `repository.json` to the array, ex. `"package_repositories": ["http://myawesome.package/repository.json"]`.
 4. Reload the package list from the Package Manager.
 
 Your repository should appear with its display name and your pack should be listable, installable, and (after install) loadable. If anything is missing, walk through this checklist:
