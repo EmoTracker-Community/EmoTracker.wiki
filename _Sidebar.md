@@ -7,6 +7,7 @@
 - [Map Locations](Map-Locations)
 - [Map Location Colors](Map-Location-Colors)
 - [Saving and Loading](Saving-and-Loading)
+- [Multi-Tab and Window](Multi-Tab-and-Window)
 - [Autotracking](Autotracking)
 - [NDI Broadcasting](NDI)
 - [Twitch Chat HUD](Twitch-Chat-HUD)
@@ -89,6 +90,7 @@
   - [Autotracking](Authoring-Lua-Autotracking)
   - [Lua Items](Authoring-Lua-Items)
   - [API Reference](Authoring-Lua-API-Reference)
+  - [Lua VS Code Debugger](Authoring-Lua-Debugger)
 
 </details>
 

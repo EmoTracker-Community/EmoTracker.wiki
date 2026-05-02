@@ -10,6 +10,7 @@ These shortcuts work whenever the main EmoTracker window has keyboard focus.
 
 | Shortcut | Action |
 |---|---|
+| `Ctrl/Cmd` + `T` | Open a new empty tab |
 | `Ctrl/Cmd` + `O` | Open a saved tracker state |
 | `Ctrl/Cmd` + `S` | Save the current tracker state |
 | `Ctrl/Cmd` + `Shift` + `S` | Save the current tracker state as a new file |
